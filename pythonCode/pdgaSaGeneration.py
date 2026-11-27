@@ -475,3 +475,132 @@ def generate_sawiden(dDir):
         f.write('#X coords 0 -1 1 1 174 50 2 40 60;')
         
         f.close()
+        
+
+"""
+_______________________________________________________
+Generates the sa.fmphases#ind abstractions
+_______________________________________________________
+"""   
+def generate_safmphases(dDir):
+    for i in range (bf.maxAmbiOrder):
+        ind = i + 1
+        #opens a Pure Data file for the sa.fmphases#ind.pd abstractions
+        fileName = dDir+'/sa.fmphases'+str(ind)+".pd"
+        f = open(fileName, 'w')
+        #writes the lines of the sa.fmphases#ind.pd Pure Data abstraction
+        #writes the objects
+        f.write(bf.patchMiddleCanvas)
+        f.write(bf.patchAbstractionCnv1_1+' sa.fmphases'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
+        bf.resetObjInd()
+        f.write(bf.patchAbstractionCnv1_2+ ' sa\ fmphases\ at\ order\ '+str(ind)+' '+bf.patchAbstractionCnv2_2+'\n')
+        bf.incObjInd()
+
+        #line 0.5 - loadbang
+        lbng_id = bf.appendXObj(f, 2, 0.5, 'loadbang')
+        #line 0.5 - inlet~ 0
+        in0_id = bf.appendXObj(f, 3, 0.5, 'inlet~')
+        #line 0.5 - inlet~ 1 for depth
+        in1_id = bf.appendXObj(f, 4, 0.5, 'inlet~')
+        #line 0.5 - inlet~ 2 for rate
+        in2_id = bf.appendXObj(f, 5, 0.5, 'inlet~')
+        #line 0.75 - constant message = 0
+        msg0_id = bf.appendXMsg(f, 2, 0.75, '0')
+        #msg1_id = bf.appendXMsg(f, 2.5, 0.75, '1')
+        #line 1 - sa.encoder(2*ind+1) 
+        #encoder_id = bf.appendXObj(f, 2.5, 1, 'sa.encoder'+str(ind))
+        #line 1 - phasor~~
+        phasor_id = bf.appendXObj(f, 4, 1, 'phasor~')
+        #line 1.5 - snapshot10line
+        phasesmoother_id = bf.appendXObj(f, 4, 1.5, 'phasesmoother')
+        #line 1.5 - snake~ out
+        snakeout_id = bf.appendXObj(f, 3, 2, 'snake~ out '+str(2*ind+1))
+        #line 1.5 - list of mapweight
+        for j in range(ind):
+            k = bf.appendXObj(f, 4+j, 2, 'cosfm '+str(j)+' '+str(ind))
+        #comes back to the beginning
+        cosfm_id = snakeout_id + 1
+        #line 2 - +~ objects under the cosfm abstractions
+        for j in range(ind):
+            k = bf.appendXObj(f, 4+j, 3, '+~')
+        #comes back to the first one
+        plus_id = cosfm_id + ind
+        #line 3 - snake~ in
+        snakein_id = bf.appendXObj(f, 3, 4, 'snake~ in '+str(2*ind+1)+' -------')
+        #line 5 - outlet~
+        out_id = bf.appendXObj(f, 3, 5, 'outlet~')
+        #
+        #adds an interface (inside a canvas defined below => X coords)
+        numbox1_id = bf.appendXObj(f, 1.26, 0.68, 'numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
+        numbox2_id = bf.appendXObj(f, 1.26, 0.98, 'numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
+        hsl1_id = bf.appendXObj(f, 0.21, 0.68, 'hsl 100 14 0 1 0 0 empty empty depth -2 -10 0 10 #fcfcfc #000000 #000000 0 1;')
+        hsl2_id = bf.appendXObj(f, 0.21, 0.98, 'hsl 100 14 0 5 0 0 empty empty rate -2 -10 0 10 #fcfcfc #000000 #000000 0 1;')  
+        #adds 2 dblecontrol abstractions
+        dblec1_id = bf.appendXObj(f, 0, 1.25, 'dblectrl')
+        dblec2_id = bf.appendXObj(f, 1, 1.25, 'dblectrl')
+        #adds a bang to reset to default values
+        bng_id = bf.appendXObj(f, 1.7, 0.37, 'bng 16 250 50 0 empty empty empty 0 -8 0 10 #fcfcfc #000000 #000000;')
+        #adds the name of the abstraction
+        title_id = bf.appendXText(f, 0.15, 0.35, 'sa.fmphases'+str(ind))
+        #
+        f.write(bf.patchMiddleCredits)
+        bf.incObjInd()
+        
+        #connections
+        #hsl1 to dblec 1
+        bf.appendXConnect(f, hsl1_id, 0, dblec1_id, 0)
+        #hsl2 to dblec 2
+        bf.appendXConnect(f, hsl2_id, 0, dblec2_id, 0)
+        #inlet~ 1 to dblec 1, dblec1 to numbox1, numbox1 to encoder, encoder to snake~ out
+        bf.appendXConnect(f, in1_id, 0, dblec1_id, 1)
+        bf.appendXConnect(f, dblec1_id, 0, numbox1_id, 0)
+        #bf.appendXConnect(f, numbox1_id, 0, encoder_id, 0)
+        bf.appendXConnect(f, in0_id, 0, snakeout_id, 0)   
+        #inlet~ 2 to dblec 2, dblec2 to numbox2, numbox2 to snapshot10line
+        bf.appendXConnect(f, in2_id, 0, dblec2_id, 1)
+        bf.appendXConnect(f, dblec2_id, 0, numbox2_id, 0)
+        bf.appendXConnect(f, numbox2_id, 0, phasor_id, 0)
+        bf.appendXConnect(f, phasor_id, 0, phasesmoother_id, 0)
+        #bf.appendXConnect(f, encoder_id, 0, snakeout_id, 0)  
+        #connects loadbang to bng
+        bf.appendXConnect(f, lbng_id, 0, bng_id, 0)
+        #connects the messages to the hsliders
+        bf.appendXConnect(f, msg0_id, 0, hsl1_id, 0)
+        bf.appendXConnect(f, msg0_id, 0, hsl2_id, 0)
+        #connects bang to message 0
+        bf.appendXConnect(f, bng_id, 0, msg0_id, 0)
+        #bf.appendXConnect(f, bng_id, 0, msg1_id, 0)
+        #
+        #right inlets of snake~ out to left inlets of +~~
+        for j in range(ind):
+            bf.appendXConnect(f, snakeout_id, ind+j+1, plus_id+j, 0)
+        #numbox~1 to all cosfm left inlets
+        for j in range(ind):
+            bf.appendXConnect(f, numbox1_id, 0, cosfm_id+j, 0)
+        #phasesmoother to all cosfm abstractions
+        for j in range(ind):
+            bf.appendXConnect(f, phasesmoother_id, 0, cosfm_id+j, 1)
+        #all cosfm abstractions to sig+
+        for j in range(ind):
+            bf.appendXConnect(f, cosfm_id+j, 0, plus_id+j, 1)
+        #all +~ to the right inlets of snake~ in
+        for j in range(ind):
+            bf.appendXConnect(f, plus_id+j, 0, snakein_id, j+ind+1)
+        #the phase outlets of the encoder are connected to the right inlets of snake~ in
+        for j in range(ind+1):
+            bf.appendXConnect(f, snakeout_id, j, snakein_id, j)
+        #snake~ in to outlet~~
+        bf.appendXConnect(f, snakein_id, 0, out_id, 0)
+        #hsl1 to numbox1
+        #bf.appendXConnect(f, hsl1_id, 0, numbox1_id, 0)
+        #hsl2 to numbox2
+        #bf.appendXConnect(f, hsl2_id, 0, numbox2_id, 0)
+        #connects the right outlet of dblecntrls to the sliders
+        bf.appendXConnect(f, dblec1_id, 1, hsl1_id, 0)
+        bf.appendXConnect(f, dblec2_id, 1, hsl2_id, 0)
+
+        #canvas definition
+        f.write('#X coords 0 -1 1 1 174 80 2 40 60;')
+
+        
+        f.close()

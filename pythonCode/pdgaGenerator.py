@@ -280,7 +280,12 @@ if (sag_flag):
     print("________________________________________________")
     sag.generate_sawiden(destLibDir)
     print('=>'+str(bf.maxAmbiOrder)+' sa.widen#ind.pd user abstractions generated')   
-    
+    #
+    print("________________________________________________")
+    print("STEP#308 GENERATING SA FMPHASES ABSTRACTIONS")
+    print("________________________________________________")
+    sag.generate_safmphases(destLibDir)
+    print('=>'+str(bf.maxAmbiOrder)+' sa.fmphases#ind.pd user abstractions generated')       
     print("\n\n\n")
 #
 print("________________________________________________")
