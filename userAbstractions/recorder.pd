@@ -13,7 +13,7 @@
 #X obj 149 42 inlet;
 #X obj 149 69 route record;
 #X msg 249 249;
-#X text 100 99 recorder;
+#X text 100 100 recorder;
 #X connect 0 0 6 0;
 #X connect 1 0 7 0;
 #X connect 3 0 2 0;

@@ -20,7 +20,7 @@
 #X obj 388 535 outlet~;
 #X obj 254 63 route vol play loop;
 #X msg 333 239;
-#X text 102 102 stereoplayer;
+#X text 101 100 stereoplayer;
 #X connect 0 0 14 0;
 #X connect 1 0 0 1;
 #X connect 1 0 17 1;

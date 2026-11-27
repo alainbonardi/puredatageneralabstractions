@@ -136,6 +136,8 @@ def generate_mcmeter(dDir):
         k = bf.appendXObj(f, (ind-1)*0.16 + 0.3, 3.49, 'vu 10 120 empty empty -1 -8 0 10 #404040 #000000 1 0')
         #comes back to the first one
         vu_id = minus100_id +  ind
+        #adds the name of the abstraction
+        title_id = bf.appendXText(f, 0.26, 3.3, 'mc.meter'+str(ind))
            
         #connections
         #inlet to snake~ out
@@ -148,7 +150,7 @@ def generate_mcmeter(dDir):
             bf.appendXConnect(f, env_id+j, 0, minus100_id+j, 0)
             bf.appendXConnect(f, minus100_id+j, 0, vu_id+j, 0)
 
-        f.write('#X coords 0 -1 1 1 '+str(42+ind*15)+' 145 1 50 355;\n')
+        f.write('#X coords 0 -1 1 1 '+str(45+ind*15)+' 145 2 50 355;\n')
         
         f.close()
         
@@ -365,6 +367,8 @@ def generate_mcbusselector(dDir):
         snakein_id = bf.appendXObj(f, 0.8, 4, 'snake~ in '+str(ind))
         #adds outlet~ object
         outlet_id = bf.appendXObj(f, 0.8, 4.5, 'outlet~')
+        #adds the name of the abstraction
+        title_id = bf.appendXText(f, 0.75, 1.75, 'mc.busselector'+str(ind))
         #
         f.write(bf.patchMiddleCredits)
         bf.incObjInd()
@@ -399,7 +403,7 @@ def generate_mcbusselector(dDir):
             bf.appendXConnect(f, snakeout2_id, j, selector2_mult_id+j, 1)
             #connects all selector2-mod outlets to the inlets of snake~ in #ind object
             bf.appendXConnect(f, selector2_mult_id+j, 0, snakein_id, j)
-        f.write('#X coords 0 -1 1 1 90 90 1 100 200;\n')
+        f.write('#X coords 0 -1 1 1 110 90 2 100 200;\n')
         f.close()
         
         
@@ -549,6 +553,9 @@ def generate_mcplayer(dDir):
         #trigger object
         trig_id = bf.appendXObj(f, 2, 2.25, 't f b')
         #
+        #adds the name of the abstraction
+        title_id = bf.appendXText(f, 0.76, 1.25, 'mc.player'+str(ind))
+        #
         f.write(bf.patchMiddleCredits)
         bf.incObjInd()
         #connections
@@ -599,7 +606,7 @@ def generate_mcplayer(dDir):
             bf.appendXConnect(f, mult_id+j, 0, snakein_id, j)
         #snake~ in #ind object to outlet~ object
         bf.appendXConnect(f, snakein_id, 0, out_id, 0)
-        f.write('#X coords 0 -1 1 1 250 40 1 100 150;\n')
+        f.write('#X coords 0 -1 1 1 250 40 2 100 150;\n')
         f.close()
         
         
@@ -637,8 +644,10 @@ def generate_mcrecorder(dDir):
         snakeout_id = bf.appendXObj(f, 2, 2, 'snake~ out '+str(ind))
         #writesf~ #ind
         w_id = bf.appendXObj(f, 0.5, 3, 'writesf~ '+str(ind))
+        #adds the name of the abstraction
+        title_id = bf.appendXText(f, 0.76, 0.75, 'mc.recorder'+str(ind))
         #adds the canvas
-        f.write('#X coords 0 -1 1 1 110 40 1 100 100;\n')
+        f.write('#X coords 0 -1 1 1 110 40 2 100 100;\n')
         #connections
         #open bang to left input of recordercontrol abstraction
         bf.appendXConnect(f, bng_id, 0, recoctrl_id, 0)

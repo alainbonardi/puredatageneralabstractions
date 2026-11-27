@@ -15,7 +15,7 @@
 #X obj 162 144 r e11;
 #X obj 150 87 r n11;
 #X obj 641 145 loadbang;
-#X obj 303 369 r ctl1;
+#X obj 313 341 r ctl1;
 #X obj 210 624 dac~ 1;
 #X obj 383 109 noiseburst;
 #X obj 383 86 r n12;
