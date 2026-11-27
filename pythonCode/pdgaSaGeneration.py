@@ -155,7 +155,9 @@ def generate_saencoders(dDir):
         dblec1_id = bf.appendXObj(f, 0, 1.25, 'dblectrl')
         #adds a bang to reset to default values
         bng_id = bf.appendXObj(f, 1.7, 0.37, 'bng 16 250 50 0 empty empty empty 0 -8 0 10 #fcfcfc #000000 #000000;')
-
+        #adds the name of the abstraction
+        title_id = bf.appendXText(f, 0.15, 0.35, 'sa.encoder'+str(ind))
+    
         #writes the connections
         #hsl1 to dblec 1
         bf.appendXConnect(f, hsl1_id, 0, dblec1_id, 0)
@@ -191,7 +193,7 @@ def generate_saencoders(dDir):
         bf.appendXConnect(f, dblec1_id, 1, hsl1_id, 0)
         
         #canvas definition
-        f.write('#X coords 0 -1 1 1 174 50 1 40 60;')
+        f.write('#X coords 0 -1 1 1 174 50 2 40 60;')
         
         f.close()
         
@@ -282,11 +284,11 @@ def generate_samap(dDir):
         msg0_id = bf.appendXMsg(f, 2, 0.75, '0')
         msg1_id = bf.appendXMsg(f, 2.5, 0.75, '1')
         #line 1 - sa.encoder(2*ind+1) 
-        encoder_id = bf.appendXObj(f, 3, 1, 'sa.encoder'+str(ind))
+        encoder_id = bf.appendXObj(f, 2.5, 1, 'sa.encoder'+str(ind))
         #line 1 - snapshot10line
         snap_id = bf.appendXObj(f, 4, 1, 'snapshot10line')
         #line 1.5 - snake~ out
-        snakeout_id = bf.appendXObj(f, 3, 1.5, 'snake~ out '+str(2*ind+1))
+        snakeout_id = bf.appendXObj(f, 3, 2, 'snake~ out '+str(2*ind+1))
         #line 1.5 - list of mapweight
         for j in range(ind+1):
             k = bf.appendXObj(f, 4+j, 1.5, 'mapweight '+str(ind)+' '+str(j))
@@ -312,7 +314,8 @@ def generate_samap(dDir):
         dblec2_id = bf.appendXObj(f, 1, 1.25, 'dblectrl')
         #adds a bang to reset to default values
         bng_id = bf.appendXObj(f, 1.7, 0.37, 'bng 16 250 50 0 empty empty empty 0 -8 0 10 #fcfcfc #000000 #000000;')
-
+        #adds the name of the abstraction
+        title_id = bf.appendXText(f, 0.15, 0.35, 'sa.map'+str(ind))
         #
         f.write(bf.patchMiddleCredits)
         bf.incObjInd()
@@ -364,7 +367,7 @@ def generate_samap(dDir):
         bf.appendXConnect(f, dblec2_id, 1, hsl2_id, 0)
 
         #canvas definition
-        f.write('#X coords 0 -1 1 1 174 80 1 40 60;')
+        f.write('#X coords 0 -1 1 1 174 80 2 40 60;')
 
         
         f.close()
@@ -422,7 +425,8 @@ def generate_sawiden(dDir):
         dblec1_id = bf.appendXObj(f, 0, 1.25, 'dblectrl')
         #adds a bang to reset to default values
         bng_id = bf.appendXObj(f, 1.7, 0.37, 'bng 16 250 50 0 empty empty empty 0 -8 0 10 #fcfcfc #000000 #000000;')
-        
+        #adds the name of the abstraction
+        title_id = bf.appendXText(f, 0.15, 0.35, 'sa.widen'+str(ind))
         
         f.write(bf.patchMiddleCredits)
         bf.incObjInd()
@@ -468,6 +472,6 @@ def generate_sawiden(dDir):
         bf.appendXConnect(f, snakein_id, 0, out_id, 0)
         
         #canvas definition
-        f.write('#X coords 0 -1 1 1 174 50 1 40 60;')
+        f.write('#X coords 0 -1 1 1 174 50 2 40 60;')
         
         f.close()

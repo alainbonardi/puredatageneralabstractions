@@ -28,7 +28,7 @@
 #X obj 53 482 delwrite~ \$0-flangersig 5000;
 #X obj 255 512 vd~ \$0-flangersig;
 #X obj 104 89 route rate depth shift fdbk;
-#X text 99 199 flanger;
+#X text 100 200 flanger;
 #X connect 0 0 20 0;
 #X connect 1 0 2 0;
 #X connect 2 0 3 0;
@@ -63,4 +63,4 @@
 #X connect 28 1 8 0;
 #X connect 28 2 11 0;
 #X connect 28 3 14 0;
-#X coords 0 -1 1 1 270 40 1 100 200;
+#X coords 0 -1 1 1 270 40 2 100 200;

@@ -33,7 +33,7 @@
 #X obj 310 434 +~ 1;
 #X obj 247 287 phasor~;
 #X obj 247 311 cos~;
-#X text 165 214 doubledelay;
+#X text 165 215 doubledelay;
 #X connect 0 0 26 0;
 #X connect 1 0 21 0;
 #X connect 3 0 6 0;
@@ -69,4 +69,4 @@
 #X connect 31 0 13 1;
 #X connect 32 0 33 0;
 #X connect 33 0 11 0;
-#X coords 0 -1 1 1 220 60 1 165 215;
+#X coords 0 -1 1 1 220 60 2 165 215;
