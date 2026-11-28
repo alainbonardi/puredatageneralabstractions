@@ -40,9 +40,9 @@
 #X obj 209 474 hoa.decoder1_4;
 #X obj 290 438 r ctl1;
 #X obj 209 438 sa.sa2hoa1;
-#X obj 123 157 sa.encoder1;
 #X obj 969 102 lfo;
 #X msg 582 179 \; lfo2 freq 0.25 \; lfo2 rarefaction 0.5 \; lfo2 val 0.25 \; lfo2 scale -2 \; lfo2 sig 2 \;;
+#X obj 123 157 sa.encoder1 0.6;
 #X connect 1 0 0 0;
 #X connect 6 0 9 1;
 #X connect 7 0 8 1;
@@ -50,8 +50,8 @@
 #X connect 8 0 10 0;
 #X connect 9 0 5 0;
 #X connect 12 0 26 0;
-#X connect 12 0 43 0;
-#X connect 13 0 42 0;
+#X connect 12 0 42 0;
+#X connect 13 0 41 0;
 #X connect 14 0 15 0;
 #X connect 14 0 16 0;
 #X connect 15 0 17 0;
@@ -75,6 +75,6 @@
 #X connect 38 0 37 0;
 #X connect 39 0 38 1;
 #X connect 40 0 38 0;
-#X connect 41 0 29 0;
-#X connect 41 0 32 0;
-#X connect 42 0 14 0;
+#X connect 41 0 14 0;
+#X connect 43 0 29 0;
+#X connect 43 0 32 0;

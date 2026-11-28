@@ -13,7 +13,7 @@
 #X obj 178 110 sel 0 1;
 #X msg 178 146 color #dfdfdf #000000 #000000;
 #X obj 178 177 outlet;
-#X msg 367 146 color #ffffff #ffffff #ffffff;
+#X msg 367 146 color #ffffff #ffffff #000000;
 #X connect 1 0 5 0;
 #X connect 3 0 6 0;
 #X connect 3 0 8 1;

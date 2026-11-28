@@ -135,12 +135,8 @@ def generate_saencoders(dDir):
         sig1_id = bf.appendXObj(f, 3, 0.5, 'sig~ 1')
         #inlet~ for the phase
         in1_id = bf.appendXObj(f, 4.5, 0.5, 'inlet~')
-        #inlet for the control
-        #in2_id = bf.appendXObj(f, 5.5, 0.5, 'inlet')
-        #route phase to dispatch the control
-        #route_id = bf.appendXObj(f, 5.5, 0.75, 'route phase')
-        #line 0.75 - constant message at 0
-        msg0_id = bf.appendXMsg(f, 2, 0.75, '0')
+        #line 0.75 - initial value for the phase
+        float_id = bf.appendXObj(f, 2, 0.75, 'float \$1')
         #line 1 - phasesmoother abstraction
         phsmoo_id = bf.appendXObj(f, 4.5, 1.5, 'phasesmoother')
         #line 2 - *~ multipliers
@@ -175,7 +171,7 @@ def generate_saencoders(dDir):
         #connects loadbang to bng
         bf.appendXConnect(f, lbng_id, 0, bng_id, 0)
         #connects the message to the hslider
-        bf.appendXConnect(f, msg0_id, 0, hsl1_id, 0)
+        bf.appendXConnect(f, float_id, 0, hsl1_id, 0)
         #
         #connects the sig~ 1 to the first (ind+1) inlets of snake~ in
         for j in range(ind+1):
@@ -192,7 +188,7 @@ def generate_saencoders(dDir):
         bf.appendXConnect(f, snakein_id, 0, out_id, 0)
         
         #connects bang to message 0
-        bf.appendXConnect(f, bng_id, 0, msg0_id, 0)
+        bf.appendXConnect(f, bng_id, 0, float_id, 0)
         #connects the right outlet of dblecntrl to the slider
         bf.appendXConnect(f, dblec1_id, 1, hsl1_id, 0)
         
@@ -284,9 +280,9 @@ def generate_samap(dDir):
         in1_id = bf.appendXObj(f, 3, 0.5, 'inlet~')
         #line 0.5 - inlet~ 2 for distance
         in2_id = bf.appendXObj(f, 4, 0.5, 'inlet~')
-        #line 0.75 - constant messages = 0 and 1
-        msg0_id = bf.appendXMsg(f, 2, 0.75, '0')
-        msg1_id = bf.appendXMsg(f, 2.5, 0.75, '1')
+        #line 0.75 - float $1 and float $2 initial values
+        float1_id = bf.appendXObj(f, 2, 0.75, 'float \$1')
+        float2_id = bf.appendXObj(f, 2.5, 0.75, 'float \$2')
         #line 1 - sa.encoder(2*ind+1) 
         encoder_id = bf.appendXObj(f, 2.5, 1, 'sa.encoder'+str(ind))
         #line 1 - snapshot10line
@@ -342,11 +338,11 @@ def generate_samap(dDir):
         #connects loadbang to bng
         bf.appendXConnect(f, lbng_id, 0, bng_id, 0)
         #connects the messages to the hsliders
-        bf.appendXConnect(f, msg0_id, 0, hsl1_id, 0)
-        bf.appendXConnect(f, msg1_id, 0, hsl2_id, 0)
+        bf.appendXConnect(f, float1_id, 0, hsl1_id, 0)
+        bf.appendXConnect(f, float2_id, 0, hsl2_id, 0)
         #connects bang to messages 0 and 1
-        bf.appendXConnect(f, bng_id, 0, msg0_id, 0)
-        bf.appendXConnect(f, bng_id, 0, msg1_id, 0)
+        bf.appendXConnect(f, bng_id, 0, float1_id, 0)
+        bf.appendXConnect(f, bng_id, 0, float2_id, 0)
         #
         #snapshot10line to all mapweight abstractions
         for j in range(ind+1):
@@ -402,8 +398,8 @@ def generate_sawiden(dDir):
         in1_id = bf.appendXObj(f, 3, 0.5, 'inlet~')
         #line 0.5 - inlet~ 2 for w
         in2_id = bf.appendXObj(f, 5, 0.5, 'inlet~')
-        #line 0.75 - constant message at 0
-        msg0_id = bf.appendXMsg(f, 2, 0.75, '0')
+        #line 0.75 - initial w value in float $1
+        float1_id = bf.appendXObj(f, 2, 0.75, 'float \$1')
         #line 1 - snapshot10line
         snap_id = bf.appendXObj(f, 5, 1, 'snapshot10line')
         #line 1.5 - snake~ out
@@ -448,9 +444,9 @@ def generate_sawiden(dDir):
         #connects loadbang to bng
         bf.appendXConnect(f, lbng_id, 0, bng_id, 0)
         #connects the message to the hslider
-        bf.appendXConnect(f, msg0_id, 0, hsl1_id, 0)
+        bf.appendXConnect(f, float1_id, 0, hsl1_id, 0)
         #connects the bang to the message 0
-        bf.appendXConnect(f, bng_id, 0, msg0_id, 0)
+        bf.appendXConnect(f, bng_id, 0, float1_id, 0)
         #the right outlet of dblec1 to the inlet of the slider
         bf.appendXConnect(f, dblec1_id, 1, hsl1_id, 0)
         #inlet~ 1 to snake~ out if it is a map
@@ -508,15 +504,17 @@ def generate_safmphases(dDir):
         in1_id = bf.appendXObj(f, 4, 0.5, 'inlet~')
         #line 0.5 - inlet~ 2 for rate
         in2_id = bf.appendXObj(f, 5, 0.5, 'inlet~')
-        #line 0.75 - constant message = 0
-        msg0_id = bf.appendXMsg(f, 2, 0.75, '0')
-        #msg1_id = bf.appendXMsg(f, 2.5, 0.75, '1')
+        #line 0.75 - initial values with float $1 and float $2
+        float1_id = bf.appendXObj(f, 2, 0.75, 'float \$1')
+        float2_id = bf.appendXObj(f, 2.5, 0.75, 'float \$2')
         #line 1 - sa.encoder(2*ind+1) 
         #encoder_id = bf.appendXObj(f, 2.5, 1, 'sa.encoder'+str(ind))
         #line 1 - phasor~~
         phasor_id = bf.appendXObj(f, 4, 1, 'phasor~')
+        #line 1 - phasesmoother 2
+        phasesmoother2_id = bf.appendXObj(f, 5, 1, 'phasesmoother')
         #line 1.5 - snapshot10line
-        phasesmoother_id = bf.appendXObj(f, 4, 1.5, 'phasesmoother')
+        phasesmoother1_id = bf.appendXObj(f, 4, 1.5, 'phasesmoother')
         #line 1.5 - snake~ out
         snakeout_id = bf.appendXObj(f, 3, 2, 'snake~ out '+str(2*ind+1))
         #line 1.5 - list of mapweight
@@ -561,18 +559,20 @@ def generate_safmphases(dDir):
         #bf.appendXConnect(f, numbox1_id, 0, encoder_id, 0)
         bf.appendXConnect(f, in0_id, 0, snakeout_id, 0)   
         #inlet~ 2 to dblec 2, dblec2 to numbox2, numbox2 to snapshot10line
-        bf.appendXConnect(f, in2_id, 0, dblec2_id, 1)
+        bf.appendXConnect(f, in2_id, 0, phasesmoother2_id, 0)
+        bf.appendXConnect(f, phasesmoother2_id, 0, dblec2_id, 1)
         bf.appendXConnect(f, dblec2_id, 0, numbox2_id, 0)
         bf.appendXConnect(f, numbox2_id, 0, phasor_id, 0)
-        bf.appendXConnect(f, phasor_id, 0, phasesmoother_id, 0)
+        bf.appendXConnect(f, phasor_id, 0, phasesmoother1_id, 0)
         #bf.appendXConnect(f, encoder_id, 0, snakeout_id, 0)  
         #connects loadbang to bng
         bf.appendXConnect(f, lbng_id, 0, bng_id, 0)
-        #connects the messages to the hsliders
-        bf.appendXConnect(f, msg0_id, 0, hsl1_id, 0)
-        bf.appendXConnect(f, msg0_id, 0, hsl2_id, 0)
-        #connects bang to message 0
-        bf.appendXConnect(f, bng_id, 0, msg0_id, 0)
+        #connects the floats to the hsliders
+        bf.appendXConnect(f, float1_id, 0, hsl1_id, 0)
+        bf.appendXConnect(f, float2_id, 0, hsl2_id, 0)
+        #connects bang to floats
+        bf.appendXConnect(f, bng_id, 0, float1_id, 0)
+        bf.appendXConnect(f, bng_id, 0, float2_id, 0)
         #bf.appendXConnect(f, bng_id, 0, msg1_id, 0)
         #
         #right inlets of snake~ out to left inlets of +~~
@@ -583,7 +583,7 @@ def generate_safmphases(dDir):
             bf.appendXConnect(f, numbox1_id, 0, cosfm_id+j, 0)
         #phasesmoother to all cosfm abstractions
         for j in range(ind):
-            bf.appendXConnect(f, phasesmoother_id, 0, cosfm_id+j, 1)
+            bf.appendXConnect(f, phasesmoother1_id, 0, cosfm_id+j, 1)
         #all cosfm abstractions to sig+
         for j in range(ind):
             bf.appendXConnect(f, cosfm_id+j, 0, plus_id+j, 1)
