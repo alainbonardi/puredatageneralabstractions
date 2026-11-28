@@ -15,16 +15,15 @@
 #X obj 236 202 t f b;
 #X obj 334 546 outlet~;
 #X obj 254 35 inlet;
-#X obj 388 468 *~;
+#X obj 384 468 *~;
 #X obj 254 63 route vol play loop;
 #X obj 334 331 readsf~ 4;
-#X obj 442 468 *~;
-#X obj 482 469 *~;
+#X obj 435 468 *~;
+#X obj 485 469 *~;
 #X obj 384 547 outlet~;
 #X obj 434 547 outlet~;
 #X obj 484 547 outlet~;
 #X msg 333 239;
-#X text 101 100 quadriplayer;
 #X connect 0 0 14 0;
 #X connect 1 0 0 1;
 #X connect 1 0 16 1;
@@ -55,4 +54,4 @@
 #X connect 19 0 22 0;
 #X connect 20 0 23 0;
 #X connect 24 0 18 0;
-#X coords 0 -1 1 1 240 40 2 100 100;
+#X coords 0 -1 1 1 240 40 1 100 100;

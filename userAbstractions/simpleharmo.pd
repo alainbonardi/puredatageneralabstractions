@@ -1,4 +1,4 @@
-#N canvas 641 37 591 855 10;
+#N canvas 641 39 591 855 10;
 #X obj 54 45 inlet~;
 #X obj 42 1045 outlet~;
 #X floatatom 153 222 5 1 4096 1 window - - 0;
@@ -48,7 +48,6 @@
 #X obj 150 831 delread4~ \$0-harmosig;
 #X obj 341 857 delread4~ \$0-harmosig;
 #X obj 227 102 route transpo window;
-#X text 50 201 simpleharmo;
 #X connect 0 0 45 0;
 #X connect 2 0 22 0;
 #X connect 3 0 25 0;
@@ -109,4 +108,4 @@
 #X connect 47 0 39 0;
 #X connect 48 0 3 0;
 #X connect 48 1 2 0;
-#X coords 0 -1 1 1 185 45 2 50 200;
+#X coords 0 -1 1 1 185 45 1 50 200;

@@ -1,4 +1,4 @@
-#N canvas 1247 188 738 526 10;
+#N canvas 972 188 738 526 10;
 #X obj 103 120 bng 15 250 50 0 empty empty open 17 7 0 10 #0c4044 #000000 #000000;
 #X obj 149 120 tgl 15 0 empty empty record 17 7 0 10 #fcfcfc #000000 #000000 0 1;
 #X obj 106 419 writesf~ 1;
@@ -13,7 +13,6 @@
 #X obj 149 42 inlet;
 #X obj 149 69 route record;
 #X msg 249 249;
-#X text 100 100 recorder;
 #X connect 0 0 6 0;
 #X connect 1 0 7 0;
 #X connect 3 0 2 0;
@@ -29,4 +28,4 @@
 #X connect 11 0 12 0;
 #X connect 12 0 1 0;
 #X connect 13 0 2 0;
-#X coords 0 -1 1 1 105 40 2 100 100;
+#X coords 0 -1 1 1 105 40 1 100 100;

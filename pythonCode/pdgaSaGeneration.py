@@ -134,7 +134,11 @@ def generate_saencoders(dDir):
         #line 0.5 - sig~ 1
         sig1_id = bf.appendXObj(f, 3, 0.5, 'sig~ 1')
         #inlet~ for the phase
-        in_id = bf.appendXObj(f, 4.5, 0.5, 'inlet~')
+        in1_id = bf.appendXObj(f, 4.5, 0.5, 'inlet~')
+        #inlet for the control
+        #in2_id = bf.appendXObj(f, 5.5, 0.5, 'inlet')
+        #route phase to dispatch the control
+        #route_id = bf.appendXObj(f, 5.5, 0.75, 'route phase')
         #line 0.75 - constant message at 0
         msg0_id = bf.appendXMsg(f, 2, 0.75, '0')
         #line 1 - phasesmoother abstraction
@@ -149,20 +153,20 @@ def generate_saencoders(dDir):
         #line 4 - outlet~
         out_id = bf.appendXObj(f, 3, 4, 'outlet~')
         #adds the elements for the canvas (phase slider)
-        numbox1_id = bf.appendXObj(f, 1.26, 0.68, 'numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
+        numbox1_id = bf.appendXObj(f, 1.26, 0.68, 'else/numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
         hsl1_id = bf.appendXObj(f, 0.21, 0.68, 'hsl 100 14 0 1 0 0 empty empty phase -2 -10 0 10 #fcfcfc #000000 #000000 0 1;')
         #adds 1 dblecontrol abstractions
         dblec1_id = bf.appendXObj(f, 0, 1.25, 'dblectrl')
         #adds a bang to reset to default values
         bng_id = bf.appendXObj(f, 1.7, 0.37, 'bng 16 250 50 0 empty empty empty 0 -8 0 10 #fcfcfc #000000 #000000;')
         #adds the name of the abstraction
-        title_id = bf.appendXText(f, 0.15, 0.35, 'sa.encoder'+str(ind))
+        #title_id = bf.appendXText(f, 0.15, 0.35, 'sa.encoder'+str(ind))
     
         #writes the connections
         #hsl1 to dblec 1
         bf.appendXConnect(f, hsl1_id, 0, dblec1_id, 0)
         #inlet~ 1 to dblec 1, dblec1 to numbox1, numbox1 to encoder, encoder to snake~ out
-        bf.appendXConnect(f, in_id, 0, dblec1_id, 1)
+        bf.appendXConnect(f, in1_id, 0, dblec1_id, 1)
         bf.appendXConnect(f, dblec1_id, 0, numbox1_id, 0)
         bf.appendXConnect(f, numbox1_id, 0, phsmoo_id, 0)
         #bf.appendXConnect(f, encoder_id, 0, snakeout_id, 0)
@@ -193,7 +197,7 @@ def generate_saencoders(dDir):
         bf.appendXConnect(f, dblec1_id, 1, hsl1_id, 0)
         
         #canvas definition
-        f.write('#X coords 0 -1 1 1 174 50 2 40 60;')
+        f.write('#X coords 0 -1 1 1 174 50 1 40 60;')
         
         f.close()
         
@@ -315,7 +319,7 @@ def generate_samap(dDir):
         #adds a bang to reset to default values
         bng_id = bf.appendXObj(f, 1.7, 0.37, 'bng 16 250 50 0 empty empty empty 0 -8 0 10 #fcfcfc #000000 #000000;')
         #adds the name of the abstraction
-        title_id = bf.appendXText(f, 0.15, 0.35, 'sa.map'+str(ind))
+        #title_id = bf.appendXText(f, 0.15, 0.35, 'sa.map'+str(ind))
         #
         f.write(bf.patchMiddleCredits)
         bf.incObjInd()
@@ -367,7 +371,7 @@ def generate_samap(dDir):
         bf.appendXConnect(f, dblec2_id, 1, hsl2_id, 0)
 
         #canvas definition
-        f.write('#X coords 0 -1 1 1 174 80 2 40 60;')
+        f.write('#X coords 0 -1 1 1 174 80 1 40 60;')
 
         
         f.close()
@@ -419,14 +423,14 @@ def generate_sawiden(dDir):
         #line 5 - outlet~
         out_id = bf.appendXObj(f, 3, 5, 'outlet~')
         #adds the elements for the canvas (w slider)
-        numbox1_id = bf.appendXObj(f, 1.26, 0.68, 'numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
+        numbox1_id = bf.appendXObj(f, 1.26, 0.68, 'else/numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
         hsl1_id = bf.appendXObj(f, 0.21, 0.68, 'hsl 100 14 0 1 0 0 empty empty w -2 -10 0 10 #fcfcfc #000000 #000000 0 1;')
         #adds 1 dblecontrol abstractions
         dblec1_id = bf.appendXObj(f, 0, 1.25, 'dblectrl')
         #adds a bang to reset to default values
         bng_id = bf.appendXObj(f, 1.7, 0.37, 'bng 16 250 50 0 empty empty empty 0 -8 0 10 #fcfcfc #000000 #000000;')
         #adds the name of the abstraction
-        title_id = bf.appendXText(f, 0.15, 0.35, 'sa.widen'+str(ind))
+        #title_id = bf.appendXText(f, 0.15, 0.35, 'sa.widen'+str(ind))
         
         f.write(bf.patchMiddleCredits)
         bf.incObjInd()
@@ -472,7 +476,7 @@ def generate_sawiden(dDir):
         bf.appendXConnect(f, snakein_id, 0, out_id, 0)
         
         #canvas definition
-        f.write('#X coords 0 -1 1 1 174 50 2 40 60;')
+        f.write('#X coords 0 -1 1 1 174 50 1 40 60;')
         
         f.close()
         
@@ -531,8 +535,8 @@ def generate_safmphases(dDir):
         out_id = bf.appendXObj(f, 3, 5, 'outlet~')
         #
         #adds an interface (inside a canvas defined below => X coords)
-        numbox1_id = bf.appendXObj(f, 1.26, 0.68, 'numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
-        numbox2_id = bf.appendXObj(f, 1.26, 0.98, 'numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
+        numbox1_id = bf.appendXObj(f, 1.26, 0.68, 'else/numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
+        numbox2_id = bf.appendXObj(f, 1.26, 0.98, 'else/numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
         hsl1_id = bf.appendXObj(f, 0.21, 0.68, 'hsl 100 14 0 1 0 0 empty empty depth -2 -10 0 10 #fcfcfc #000000 #000000 0 1;')
         hsl2_id = bf.appendXObj(f, 0.21, 0.98, 'hsl 100 14 0 5 0 0 empty empty rate -2 -10 0 10 #fcfcfc #000000 #000000 0 1;')  
         #adds 2 dblecontrol abstractions
@@ -541,7 +545,7 @@ def generate_safmphases(dDir):
         #adds a bang to reset to default values
         bng_id = bf.appendXObj(f, 1.7, 0.37, 'bng 16 250 50 0 empty empty empty 0 -8 0 10 #fcfcfc #000000 #000000;')
         #adds the name of the abstraction
-        title_id = bf.appendXText(f, 0.15, 0.35, 'sa.fmphases'+str(ind))
+        #title_id = bf.appendXText(f, 0.15, 0.35, 'sa.fmphases'+str(ind))
         #
         f.write(bf.patchMiddleCredits)
         bf.incObjInd()
@@ -600,7 +604,7 @@ def generate_safmphases(dDir):
         bf.appendXConnect(f, dblec2_id, 1, hsl2_id, 0)
 
         #canvas definition
-        f.write('#X coords 0 -1 1 1 174 80 2 40 60;')
+        f.write('#X coords 0 -1 1 1 174 80 1 40 60;')
 
         
         f.close()

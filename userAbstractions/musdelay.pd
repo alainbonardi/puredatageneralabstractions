@@ -20,7 +20,6 @@
 #X obj 187 202 t b f;
 #X obj 54 566 delwrite~ \$0-musdel 30000;
 #X obj 107 383 delread~ \$0-musdel;
-#X text 101 99 musdelay;
 #X connect 1 0 3 1;
 #X connect 2 0 10 0;
 #X connect 3 0 19 0;
@@ -44,4 +43,4 @@
 #X connect 18 1 16 1;
 #X connect 20 0 3 0;
 #X connect 20 0 8 0;
-#X coords 0 -1 1 1 210 90 2 100 100;
+#X coords 0 -1 1 1 210 90 1 100 100;

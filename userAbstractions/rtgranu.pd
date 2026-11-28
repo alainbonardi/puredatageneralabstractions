@@ -1,4 +1,4 @@
-#N canvas 165 37 1045 802 10;
+#N canvas 165 39 1045 802 10;
 #X obj 535 292 -~ 0.5;
 #X obj 535 332 *~ 0.5;
 #X obj 535 366 cos~;
@@ -39,7 +39,6 @@
 #X obj 673 539 delread4~ \$0-granusig;
 #X obj 206 304 expr 2*$f1-1;
 #X obj 131 361 gt~;
-#X text 100 101 rtgranu;
 #X connect 0 0 1 0;
 #X connect 1 0 2 0;
 #X connect 2 0 6 1;
@@ -85,4 +84,4 @@
 #X connect 37 0 10 1;
 #X connect 38 0 5 0;
 #X connect 39 0 16 0;
-#X coords 0 -1 1 1 260 65 2 100 100;
+#X coords 0 -1 1 1 260 65 1 100 100;
