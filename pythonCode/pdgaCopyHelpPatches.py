@@ -71,10 +71,14 @@ def copyHelpPatches(dir1, dir2):
     f = '/sa.scope-help.pd'
     for n in range(bf.maxAmbiOrder):
         shutil.copy(dir1+f, dir2+'/sa.scope'+str(n+1)+'-help.pd')
-    #sa.scopes
-    f = '/sa.fmphases-help.pd'
+    #sa.fmmod
+    f = '/sa.fmmod-help.pd'
     for n in range(bf.maxAmbiOrder):
-        shutil.copy(dir1+f, dir2+'/sa.fmphases'+str(n+1)+'-help.pd')
+        shutil.copy(dir1+f, dir2+'/sa.fmmod'+str(n+1)+'-help.pd')
+    #sa.murailmod
+    f = '/sa.murailmod-help.pd'
+    for n in range(bf.maxAmbiOrder):
+        shutil.copy(dir1+f, dir2+'/sa.murailmod'+str(n+1)+'-help.pd')
     #hoa.syndecorrelation
     f = '/hoa.syndecorrelation-help.pd'
     #hoa maps

@@ -282,10 +282,17 @@ if (sag_flag):
     print('=>'+str(bf.maxAmbiOrder)+' sa.widen#ind.pd user abstractions generated')   
     #
     print("________________________________________________")
-    print("STEP#308 GENERATING SA FMPHASES ABSTRACTIONS")
+    print("STEP#308 GENERATING SA FM MODULATION ABSTRACTIONS")
     print("________________________________________________")
-    sag.generate_safmphases(destLibDir)
-    print('=>'+str(bf.maxAmbiOrder)+' sa.fmphases#ind.pd user abstractions generated')       
+    sag.generate_safmmod(destLibDir)
+    print('=>'+str(bf.maxAmbiOrder)+' sa.fmmod#ind.pd user abstractions generated')   
+    #
+    print("________________________________________________")
+    print("STEP#309 GENERATING SA MURAIL MODULATION ABSTRACTIONS")
+    print("________________________________________________")
+    sag.generate_samurailmod(destLibDir)
+    print('=>'+str(bf.maxAmbiOrder)+' sa.murailmod#ind.pd user abstractions generated')        
+    #
     print("\n\n\n")
 #
 print("________________________________________________")
