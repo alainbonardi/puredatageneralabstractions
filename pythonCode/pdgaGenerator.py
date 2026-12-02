@@ -291,7 +291,13 @@ if (sag_flag):
     print("STEP#309 GENERATING SA MURAIL MODULATION ABSTRACTIONS")
     print("________________________________________________")
     sag.generate_samurailmod(destLibDir)
-    print('=>'+str(bf.maxAmbiOrder)+' sa.murailmod#ind.pd user abstractions generated')        
+    print('=>'+str(bf.maxAmbiOrder)+' sa.murailmod#ind.pd user abstractions generated')    
+    #
+    print("________________________________________________")
+    print("STEP#310 GENERATING SA GRANULATOR  ABSTRACTIONS")
+    print("________________________________________________")
+    sag.generate_sagranu(destLibDir)
+    print('=>'+str(bf.maxAmbiOrder)+' sa.granu#ind.pd user abstractions generated')          
     #
     print("\n\n\n")
 #

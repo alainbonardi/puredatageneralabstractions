@@ -741,3 +741,138 @@ def generate_samurailmod(dDir):
 
         
         f.close()
+        
+        
+"""
+_______________________________________________________
+Generates the sa.granu#ind abstractions
+_______________________________________________________
+"""   
+def generate_sagranu(dDir):
+    for i in range (bf.maxAmbiOrder):
+        ind = i + 1
+        #opens a Pure Data file for the sa.granu#ind.pd abstractions
+        fileName = dDir+'/sa.granu'+str(ind)+".pd"
+        f = open(fileName, 'w')
+        #writes the lines of the sa.granu#ind.pd Pure Data abstraction
+        #writes the objects
+        f.write(bf.patchMiddleCanvas)
+        f.write(bf.patchAbstractionCnv1_1+' sa.granu'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
+        bf.resetObjInd()
+        f.write(bf.patchAbstractionCnv1_2+ ' sa\ granulator \ on \ phases \ at\ order\ '+str(ind)+' '+bf.patchAbstractionCnv2_2+'\n')
+        bf.incObjInd()
+
+        #line 0.5 - loadbang
+        lbng_id = bf.appendXObj(f, 2, 0.5, 'loadbang')
+        #line 0.5 - inlet~ 0 for spectral ambisonic signal
+        in0_id = bf.appendXObj(f, 3, 0.5, 'inlet~')
+        #line 0.5 - inlet~ 1 for duration (msec)
+        in1_id = bf.appendXObj(f, 4, 0.5, 'inlet~')
+        #line 0.5 - inlet~ 2 for random duration (0 - 1)
+        in2_id = bf.appendXObj(f, 5, 0.5, 'inlet~')
+        #line 0.5 - inlet~ 3 for open (0 - 1)
+        in3_id = bf.appendXObj(f, 6, 0.5, 'inlet~')
+        #line 0.75 - initial values with float $1, float $2 and float $3
+        float1_id = bf.appendXObj(f, 2, 0.75, 'float \$1')
+        float2_id = bf.appendXObj(f, 2.5, 0.75, 'float \$2')
+        float3_id = bf.appendXObj(f, 3, 0.75, 'float \$3')
+        #line 1.5 - snake~ out
+        snakeout_id = bf.appendXObj(f, 3, 2, 'snake~ out '+str(2*ind+1))
+        #line 1.5 - list of aleaPhase abstractions
+        for j in range(ind):
+            k = bf.appendXObj(f, 4+j, 2, 'aleaPhase')
+        #comes back to the beginning
+        aleaphase_id = snakeout_id + 1
+        #line 2 - +~ objects under the aleaPhase abstractions
+        for j in range(ind):
+            k = bf.appendXObj(f, 4+j, 3, '+~')
+        #comes back to the first one
+        plus_id = aleaphase_id + ind
+        #line 3 - snake~ in
+        snakein_id = bf.appendXObj(f, 3, 4, 'snake~ in '+str(2*ind+1)+' -------')
+        #line 5 - outlet~
+        out_id = bf.appendXObj(f, 3, 5, 'outlet~')
+        #
+        #adds an interface (inside a canvas defined below => X coords)
+        numbox1_id = bf.appendXObj(f, 1.26, 0.68, 'else/numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
+        numbox2_id = bf.appendXObj(f, 1.26, 0.98, 'else/numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
+        numbox3_id = bf.appendXObj(f, 1.26, 1.28, 'else/numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
+        hsl1_id = bf.appendXObj(f, 0.21, 0.68, 'hsl 100 14 0 1 0 0 empty empty duration -2 -10 0 10 #fcfcfc #000000 #000000 0 1;')
+        hsl2_id = bf.appendXObj(f, 0.21, 0.98, 'hsl 100 14 0 5 0 0 empty empty rnd -2 -10 0 10 #fcfcfc #000000 #000000 0 1;')  
+        hsl3_id = bf.appendXObj(f, 0.21, 1.28, 'hsl 100 14 0 5 0 0 empty empty open -2 -10 0 10 #fcfcfc #000000 #000000 0 1;')  
+        #adds 3 dblecontrol abstractions
+        dblec1_id = bf.appendXObj(f, 0, 2.5, 'dblectrl')
+        dblec2_id = bf.appendXObj(f, 1, 2.5, 'dblectrl')
+        dblec3_id = bf.appendXObj(f, 2, 2.5, 'dblectrl')
+        #adds a bang to reset to default values
+        bng_id = bf.appendXObj(f, 1.7, 0.37, 'bng 16 250 50 0 empty empty empty 0 -8 0 10 #fcfcfc #000000 #000000;')
+        #adds the name of the abstraction
+        #title_id = bf.appendXText(f, 0.15, 0.35, 'sa.fmphases'+str(ind))
+        #
+        f.write(bf.patchMiddleCredits)
+        bf.incObjInd()
+        
+        #connections
+        #hsl1 to dblec 1
+        bf.appendXConnect(f, hsl1_id, 0, dblec1_id, 0)
+        #hsl2 to dblec 2
+        bf.appendXConnect(f, hsl2_id, 0, dblec2_id, 0)
+        #hsl3 to dblec 3
+        bf.appendXConnect(f, hsl3_id, 0, dblec3_id, 0)
+        #inlet~ 1 to dblec 1, dblec1 to numbox1, numbox1 to the first inlet of aleaPhase abstractions
+        bf.appendXConnect(f, in1_id, 0, dblec1_id, 1)
+        bf.appendXConnect(f, dblec1_id, 0, numbox1_id, 0)
+        for j in range(ind):
+            bf.appendXConnect(f, numbox1_id, 0, aleaphase_id+j, 0)
+        #
+        #inlet~ 2 to dblec 2, dblec2 to numbox2, numbox2 to the second inlet of aleaPhase abstractions
+        bf.appendXConnect(f, in2_id, 0, dblec2_id, 1)
+        bf.appendXConnect(f, dblec2_id, 0, numbox2_id, 0)
+        for j in range(ind):
+            bf.appendXConnect(f, numbox2_id, 0, aleaphase_id+j, 1)
+        #
+        #inlet~ 3 to dblec 3, dblec3 to numbox3, numbox3 to the third inlet of aleaPhase abstractions
+        bf.appendXConnect(f, in3_id, 0, dblec3_id, 1)
+        bf.appendXConnect(f, dblec3_id, 0, numbox3_id, 0)
+        for j in range(ind):
+            bf.appendXConnect(f, numbox3_id, 0, aleaphase_id+j, 2)
+        
+        bf.appendXConnect(f, in0_id, 0, snakeout_id, 0)   
+        #connects loadbang to bng
+        bf.appendXConnect(f, lbng_id, 0, bng_id, 0)
+        #connects the floats to the hsliders
+        bf.appendXConnect(f, float1_id, 0, hsl1_id, 0)
+        bf.appendXConnect(f, float2_id, 0, hsl2_id, 0)
+        bf.appendXConnect(f, float3_id, 0, hsl3_id, 0)
+        #connects bang to floats
+        bf.appendXConnect(f, bng_id, 0, float1_id, 0)
+        bf.appendXConnect(f, bng_id, 0, float2_id, 0)
+        bf.appendXConnect(f, bng_id, 0, float3_id, 0)        
+        #
+        #right inlets of snake~ out to left inlets of +~~
+        for j in range(ind):
+            bf.appendXConnect(f, snakeout_id, ind+j+1, plus_id+j, 0)
+        #all aleaPhases outlets to the right inlets of all +~~
+        for j in range(ind):
+            bf.appendXConnect(f, aleaphase_id+j, 0, plus_id+j, 1)
+        #all +~ to the right inlets of snake~ in
+        for j in range(ind):
+            bf.appendXConnect(f, plus_id+j, 0, snakein_id, j+ind+1)
+        #the phase outlets of the encoder are connected to the right inlets of snake~ in
+        for j in range(ind+1):
+            bf.appendXConnect(f, snakeout_id, j, snakein_id, j)
+        #snake~ in to outlet~~
+        bf.appendXConnect(f, snakein_id, 0, out_id, 0)
+        #hsl1 to numbox1
+        #bf.appendXConnect(f, hsl1_id, 0, numbox1_id, 0)
+        #hsl2 to numbox2
+        #bf.appendXConnect(f, hsl2_id, 0, numbox2_id, 0)
+        #connects the right outlet of dblecntrls to the sliders
+        bf.appendXConnect(f, dblec1_id, 1, hsl1_id, 0)
+        bf.appendXConnect(f, dblec2_id, 1, hsl2_id, 0)
+
+        #canvas definition
+        f.write('#X coords 0 -1 1 1 174 110 1 40 60;')
+
+        
+        f.close()
