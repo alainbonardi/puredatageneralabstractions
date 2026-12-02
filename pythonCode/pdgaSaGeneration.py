@@ -797,9 +797,9 @@ def generate_sagranu(dDir):
         numbox1_id = bf.appendXObj(f, 1.26, 0.68, 'else/numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
         numbox2_id = bf.appendXObj(f, 1.26, 0.98, 'else/numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
         numbox3_id = bf.appendXObj(f, 1.26, 1.28, 'else/numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
-        hsl1_id = bf.appendXObj(f, 0.21, 0.68, 'hsl 100 14 0 1 0 0 empty empty duration -2 -10 0 10 #fcfcfc #000000 #000000 0 1;')
-        hsl2_id = bf.appendXObj(f, 0.21, 0.98, 'hsl 100 14 0 5 0 0 empty empty rnd -2 -10 0 10 #fcfcfc #000000 #000000 0 1;')  
-        hsl3_id = bf.appendXObj(f, 0.21, 1.28, 'hsl 100 14 0 5 0 0 empty empty open -2 -10 0 10 #fcfcfc #000000 #000000 0 1;')  
+        hsl1_id = bf.appendXObj(f, 0.21, 0.68, 'hsl 100 14 0 5000 0 0 empty empty duration -2 -10 0 10 ##dfdfdf #000000 #000000 0 1;')
+        hsl2_id = bf.appendXObj(f, 0.21, 0.98, 'hsl 100 14 0 1 0 0 empty empty rnd -2 -10 0 10 ##dfdfdf #000000 #000000 0 1;')  
+        hsl3_id = bf.appendXObj(f, 0.21, 1.28, 'hsl 100 14 0 1 0 0 empty empty open -2 -10 0 10 ##dfdfdf #000000 #000000 0 1;')  
         #adds 3 dblecontrol abstractions
         dblec1_id = bf.appendXObj(f, 0, 2.5, 'dblectrl')
         dblec2_id = bf.appendXObj(f, 1, 2.5, 'dblectrl')
@@ -870,6 +870,7 @@ def generate_sagranu(dDir):
         #connects the right outlet of dblecntrls to the sliders
         bf.appendXConnect(f, dblec1_id, 1, hsl1_id, 0)
         bf.appendXConnect(f, dblec2_id, 1, hsl2_id, 0)
+        bf.appendXConnect(f, dblec3_id, 1, hsl3_id, 0)
 
         #canvas definition
         f.write('#X coords 0 -1 1 1 174 110 1 40 60;')
