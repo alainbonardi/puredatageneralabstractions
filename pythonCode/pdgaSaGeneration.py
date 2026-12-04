@@ -798,7 +798,7 @@ def generate_sagranu(dDir):
         numbox2_id = bf.appendXObj(f, 1.26, 0.98, 'else/numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
         numbox3_id = bf.appendXObj(f, 1.26, 1.28, 'else/numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
         hsl1_id = bf.appendXObj(f, 0.21, 0.68, 'hsl 100 14 0 5000 0 0 empty empty duration -2 -10 0 10 ##dfdfdf #000000 #000000 0 1;')
-        hsl2_id = bf.appendXObj(f, 0.21, 0.98, 'hsl 100 14 0 1 0 0 empty empty rnd -2 -10 0 10 ##dfdfdf #000000 #000000 0 1;')  
+        hsl2_id = bf.appendXObj(f, 0.21, 0.98, 'hsl 100 14 0 1 0 0 empty empty rnd_dur -2 -10 0 10 ##dfdfdf #000000 #000000 0 1;')  
         hsl3_id = bf.appendXObj(f, 0.21, 1.28, 'hsl 100 14 0 1 0 0 empty empty open -2 -10 0 10 ##dfdfdf #000000 #000000 0 1;')  
         #adds 3 dblecontrol abstractions
         dblec1_id = bf.appendXObj(f, 0, 2.5, 'dblectrl')

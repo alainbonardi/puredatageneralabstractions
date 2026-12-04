@@ -79,6 +79,10 @@ def copyHelpPatches(dir1, dir2):
     f = '/sa.murailmod-help.pd'
     for n in range(bf.maxAmbiOrder):
         shutil.copy(dir1+f, dir2+'/sa.murailmod'+str(n+1)+'-help.pd')
+    #sa.granu
+    f = '/sa.granu-help.pd'
+    for n in range(bf.maxAmbiOrder):
+        shutil.copy(dir1+f, dir2+'/sa.granu'+str(n+1)+'-help.pd')
     #hoa.syndecorrelation
     f = '/hoa.syndecorrelation-help.pd'
     #hoa maps
