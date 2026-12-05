@@ -303,7 +303,13 @@ if (sag_flag):
     print("STEP#311 GENERATING SA GAIN  ABSTRACTIONS")
     print("________________________________________________")
     sag.generate_sagain(destLibDir)
-    print('=>'+str(bf.maxAmbiOrder)+' sa.gain#ind.pd user abstractions generated')           
+    print('=>'+str(bf.maxAmbiOrder)+' sa.gain#ind.pd user abstractions generated')    
+    #
+    print("________________________________________________")
+    print("STEP#312 GENERATING SA CONVOLUTION  ABSTRACTIONS")
+    print("________________________________________________")
+    sag.generate_saconvolution(destLibDir)
+    print('=>'+str(bf.maxAmbiOrder)+' sa.convolution#ind.pd user abstractions generated')         
     #
     print("\n\n\n")
 #

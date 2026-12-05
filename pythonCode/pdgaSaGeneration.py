@@ -888,10 +888,10 @@ _______________________________________________________
 def generate_sagain(dDir):
     for i in range (bf.maxAmbiOrder):
         ind = i + 1
-        #opens a Pure Data file for the mc.regdecoder#ind.pd abstraction
+        #opens a Pure Data file for the sa.gain#ind.pd abstraction
         fileName = dDir+'/sa.gain'+str(ind)+".pd"
         f = open(fileName, 'w')
-        #writes the lines of the mc.decoderblock#ind.pd Pure Data abstraction
+        #writes the lines of the sa.gain#ind.pd Pure Data abstraction
         #writes the objects
         f.write(bf.patchMiddleCanvas)
         f.write(bf.patchAbstractionCnv1_1+' sa.gain'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
@@ -937,5 +937,76 @@ def generate_sagain(dDir):
         for j in range(ind):
             bf.appendXConnect(f, snakeout_id, j+ind+1, snakein_id, j+ind+1)
         #connects the output of snake~ in #ind
+        bf.appendXConnect(f, snakein_id, 0, out_id, 0)
+        f.close()
+        
+"""
+_______________________________________________________
+Generates the sa.convolution#ind abstractions
+_______________________________________________________
+"""   
+def generate_saconvolution(dDir):
+    for i in range (bf.maxAmbiOrder):
+        ind = i + 1
+        #opens a Pure Data file for the sa.convolution#ind.pd abstraction
+        fileName = dDir+'/sa.convolution'+str(ind)+".pd"
+        f = open(fileName, 'w')
+        #writes the lines of the sa.convolution#ind.pd Pure Data abstraction
+        #writes the objects
+        f.write(bf.patchMiddleCanvas)
+        f.write(bf.patchAbstractionCnv1_1+' sa.convolution'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
+        bf.resetObjInd()
+        f.write(bf.patchAbstractionCnv1_2+ ' sa\ convolution\ on\ amplitudes\ and\ phases\ at\ order\ '+str(ind)+' '+bf.patchAbstractionCnv2_2+'\n')
+        bf.incObjInd()
+        f.write(bf.patchMiddleCredits)
+        bf.incObjInd()
+        #line 1 - inlet~ 1
+        in1_id = bf.appendXObj(f, 0, 1, 'inlet~')
+        #line 1 - inlet~ 2
+        in2_id = bf.appendXObj(f, 3, 1, 'inlet~')
+        #line 1.5 - snake~ out 1
+        snakeout1_id = bf.appendXObj(f, 0, 1.5, 'snake~ out '+str(2*ind+1)+' -------------')
+        #line 1.5 - snake~ out 2
+        snakeout2_id = bf.appendXObj(f, 3, 1.5, 'snake~ out '+str(2*ind+1)+' -------------')
+        #line 4 - snake~ in
+        snakein_id = bf.appendXObj(f, 0, 4, 'snake~ in '+str(2*ind+1)+' -------------')
+        #line 5 - outlet~
+        out_id = bf.appendXObj(f, 0, 5, 'outlet~')
+        #line 3
+        #multipliers *~ (ind+1)
+        for j in range(ind+1):
+            k = bf.appendXObj(f, j*0.5, 3, '*~')
+        #comes back to the first
+        mult_id = out_id + 1
+        #addition +~
+        for j in range(ind):
+            k = bf.appendXObj(f, (j+ind+1)*0.5, 3, '+~')
+        add_id = mult_id + ind + 1
+        #
+        #writes the connections
+        #connects the inlet~ to the snake~ out 1
+        bf.appendXConnect(f, in1_id, 0, snakeout1_id, 0)
+        #connects the inlet to the snake~ out 2
+        bf.appendXConnect(f, in2_id, 0, snakeout2_id, 0)
+        #connects the snake~ out 1 first (ind+1) outputs to the first inputs of the different *~
+        for j in range(ind+1):
+            bf.appendXConnect(f, snakeout1_id, j, mult_id+j, 0)
+        #connects the snake~ out 2 first (ind+1) outputs to the second inputs of the different *~
+        for j in range(ind+1):
+            bf.appendXConnect(f, snakeout2_id, j, mult_id+j, 1)
+        #connects the outputs of the different *~ to the ind+1 firstinputs of snake~ in 
+        for j in range(ind+1):
+            bf.appendXConnect(f, mult_id+j, 0, snakein_id, j)
+        #connects the last (ind) outputs of snake~ out 1 to the first inputs of the different +~~
+        for j in range(ind):
+            bf.appendXConnect(f, snakeout1_id, j+ind+1, add_id+j, 0)
+        #connects the last (ind) outputs of snake~ out 2 to the second inputs of the different +~~
+        for j in range(ind):
+            bf.appendXConnect(f, snakeout2_id, j+ind+1, add_id+j, 1)
+        #connects the outputs of the +~ to the last (ind) inputs of the snake~ in
+        for j in range(ind):
+            bf.appendXConnect(f, add_id+j, 0, snakein_id, ind+1+j)
+        #connect the outputs of the different +~ to the 
+        #connects the output of snake~ in to outlet~
         bf.appendXConnect(f, snakein_id, 0, out_id, 0)
         f.close()
