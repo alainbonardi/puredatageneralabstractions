@@ -297,7 +297,13 @@ if (sag_flag):
     print("STEP#310 GENERATING SA GRANULATOR  ABSTRACTIONS")
     print("________________________________________________")
     sag.generate_sagranu(destLibDir)
-    print('=>'+str(bf.maxAmbiOrder)+' sa.granu#ind.pd user abstractions generated')          
+    print('=>'+str(bf.maxAmbiOrder)+' sa.granu#ind.pd user abstractions generated')    
+    #
+    print("________________________________________________")
+    print("STEP#311 GENERATING SA GAIN  ABSTRACTIONS")
+    print("________________________________________________")
+    sag.generate_sagain(destLibDir)
+    print('=>'+str(bf.maxAmbiOrder)+' sa.gain#ind.pd user abstractions generated')           
     #
     print("\n\n\n")
 #
