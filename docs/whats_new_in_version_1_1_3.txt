@@ -1,0 +1,19 @@
+The version 1.1.3 of Pure Data general abstractions introduces new abstractions for spectral ambisonics (sa).
+We now have the following list of sa abstractions for 2D ambisonics (with orders from 1 to 7):
+Starting point of the ambisonic situation:
+- sa.encoder: punctual position on the circle (angular position)
+- sa.map: punctual position (distance to 0, angular position)
+Modulation on phases:
+- sa.fmmod : phase modulation inspired by FM synthesis by John Chowning
+- sa.murailmod: phase modulation inspired by the microtonal organization of frequencies (f0.k^alpha) by Tristan Murail
+Fisheye effect:
+- sa.widen
+Granulators:
+- sa.granu: granulators on phases
+Converters:
+- sa.hoa2sa
+- sa.sa.2hoa
+To add mono sound sources:
+- sa.addsource
+For display:
+- sa.scope
