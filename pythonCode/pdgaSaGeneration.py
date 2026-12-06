@@ -1010,3 +1010,100 @@ def generate_saconvolution(dDir):
         #connects the output of snake~ in to outlet~
         bf.appendXConnect(f, snakein_id, 0, out_id, 0)
         f.close()
+        
+        
+"""
+_______________________________________________________
+Generates the sa.rotate#ind abstractions
+_______________________________________________________
+"""   
+def generate_sarotate(dDir):
+    for i in range (bf.maxAmbiOrder):
+        ind = i + 1
+        #opens a Pure Data file for the sa.encoder#ind.pd abstraction
+        fileName = dDir+'/sa.rotate'+str(ind)+".pd"
+        f = open(fileName, 'w')
+        #writes the lines of the sa.encoder#ind.pd Pure Data abstraction
+        #writes the objects
+        f.write(bf.patchMiddleCanvas)
+        f.write(bf.patchAbstractionCnv1_1+' sa.rotate'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
+        bf.resetObjInd()
+        f.write(bf.patchAbstractionCnv1_2+ ' spectral\ ambisonic\ rotate\ at\ order\ '+str(ind)+' '+bf.patchAbstractionCnv2_2+'\n')
+        bf.incObjInd()
+        f.write(bf.patchMiddleCredits)
+        bf.incObjInd()
+        
+        #line 0.5 - loadbang
+        lbng_id = bf.appendXObj(f, 2, 0.5, 'loadbang')
+        #line 0.5 - spectral ambisonic bus
+        in1_id = bf.appendXObj(f, 3, 0.5, 'inlet~')
+        #inlet~ for the phase
+        in2_id = bf.appendXObj(f, 4.5, 0.5, 'inlet~')
+        #line 0.75 - initial value for the phase
+        float_id = bf.appendXObj(f, 2, 0.75, 'float \$1')
+        #line 1.5 - snake~ out
+        snakeout_id = bf.appendXObj(f, 3, 1.5, 'snake~ out '+str(2*ind+1))
+        #line 1.5 - phasesmoother abstraction
+        phsmoo_id = bf.appendXObj(f, 4.5, 1.5, 'phasesmoother')
+        #line 2 - *~ multipliers
+        for j in range(ind):
+            k = bf.appendXObj(f, 4.5+j*0.5, 2, '*~ '+str(j+1))
+        #comes back to the first *~
+        mult_id = phsmoo_id + 1
+        #line 3 - snake~ in 
+        snakein_id = bf.appendXObj(f, 3, 3, 'snake~ in '+str(2*ind+1))
+        #line 4 - outlet~
+        out_id = bf.appendXObj(f, 3, 4, 'outlet~')
+        #adds the elements for the canvas (phase slider)
+        numbox1_id = bf.appendXObj(f, 1.26, 0.68, 'else/numbox~ 6 10 100 #c0c0c4 #440008 10 0 0 0;')
+        hsl1_id = bf.appendXObj(f, 0.21, 0.68, 'hsl 100 14 -1 1 0 0 empty empty phase -2 -10 0 10 #fcfcfc #000000 #000000 0 1;')
+        #adds 1 dblecontrol abstractions
+        dblec1_id = bf.appendXObj(f, 0, 1.25, 'dblectrl')
+        #adds a bang to reset to default values
+        bng_id = bf.appendXObj(f, 1.7, 0.37, 'bng 16 250 50 0 empty empty empty 0 -8 0 10 #fcfcfc #000000 #000000;')
+        #adds +~ on line
+        for j in range(ind):
+            k = bf.appendXObj(f, 4+j*0.5, 2.5, '+~')
+        add_id = bng_id + 1
+        #adds the name of the abstraction
+        #title_id = bf.appendXText(f, 0.15, 0.35, 'sa.encoder'+str(ind))
+    
+        #writes the connections
+        #hsl1 to dblec 1
+        bf.appendXConnect(f, hsl1_id, 0, dblec1_id, 0)
+        #inlet~ 1 to dblec 1, dblec1 to numbox1, numbox1 to encoder, encoder to snake~ out
+        bf.appendXConnect(f, in2_id, 0, dblec1_id, 1)
+        bf.appendXConnect(f, dblec1_id, 0, numbox1_id, 0)
+        bf.appendXConnect(f, numbox1_id, 0, phsmoo_id, 0)
+        #connects loadbang to bng
+        bf.appendXConnect(f, lbng_id, 0, bng_id, 0)
+        #connects the message to the hslider
+        bf.appendXConnect(f, float_id, 0, hsl1_id, 0)
+        #
+        #connects the first inlet~ to snake out~~
+        bf.appendXConnect(f, in1_id, 0, snakeout_id, 0)
+        #connects the outlet of phasesmoother to all the inlets of the *~~
+        for j in range(ind):
+            bf.appendXConnect(f, phsmoo_id, 0, mult_id+j, 0)
+        #connects the outlets of the *~ to right inlet of +~~
+        #connects the outlets of the +~ to the right inlets of snake~ in 
+        #connects the right outlets of snake~ out to the left inlets of +~~
+        for j in range(ind):
+            bf.appendXConnect(f, mult_id+j, 0, add_id+j, 1)
+            bf.appendXConnect(f, add_id+j, 0, snakein_id, ind+1+j)
+            bf.appendXConnect(f, snakeout_id, j+ind+1, add_id+j, 0)
+        #connects all the outlets of snake~ out to all the inlets of snake~ int
+        for j in range(ind+1):
+            bf.appendXConnect(f, snakeout_id, j, snakein_id, j)
+        #connects the outlet of the snake~ in to the inlet of the outlet~
+        bf.appendXConnect(f, snakein_id, 0, out_id, 0)
+        
+        #connects bang to message 0
+        bf.appendXConnect(f, bng_id, 0, float_id, 0)
+        #connects the right outlet of dblecntrl to the slider
+        bf.appendXConnect(f, dblec1_id, 1, hsl1_id, 0)
+        
+        #canvas definition
+        f.write('#X coords 0 -1 1 1 174 50 1 40 60;')
+        
+        f.close()

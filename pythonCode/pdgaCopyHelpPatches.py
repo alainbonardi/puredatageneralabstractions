@@ -91,6 +91,10 @@ def copyHelpPatches(dir1, dir2):
     f = '/sa.convolution-help.pd'
     for n in range(bf.maxAmbiOrder):
         shutil.copy(dir1+f, dir2+'/sa.convolution'+str(n+1)+'-help.pd')
+    #sa.rotation
+    f = '/sa.rotate-help.pd'
+    for n in range(bf.maxAmbiOrder):
+        shutil.copy(dir1+f, dir2+'/sa.rotate'+str(n+1)+'-help.pd')
     #hoa.syndecorrelation
     f = '/hoa.syndecorrelation-help.pd'
     #hoa maps
