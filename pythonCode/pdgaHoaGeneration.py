@@ -322,7 +322,7 @@ def generate_hoadeco(dDir):
         ind1 = i1 + 1
         nh = 2 * ind1 + 1
         for q in range(4, 2*bf.maxAmbiOrder+2+1):
-            #opens a Pure Data file for hoa.vbap#i1_#q.pd abstraction
+            #opens a Pure Data file for hoa.decoder#i1_#q.pd abstraction
             fileName = dDir+'/hoa.decoder'+str(ind1)+'_'+str(q)+".pd"
             f = open(fileName, 'w')
             #writes the lines of the hoa.decoder#i1_#q.pd Pure Data abstraction
@@ -394,10 +394,10 @@ def generate_hoadeco(dDir):
             #the messages are connected to the vbap#i abstractions
             for j in range(nh+1):
                 bf.appendXConnect(f, multimsg_id+j, 0, multivbap_id+j, 2)
-            #connects the two first hoa.vbap#i to the inputs of the mc.busplus#i
+            #connects the two first mc.vbap#i to the inputs of the mc.busplus#i
             bf.appendXConnect(f, multivbap_id, 0, multibusplus_id, 0)
             bf.appendXConnect(f, multivbap_id+1, 0, multibusplus_id, 1)
-            #connects the following hoa.vbap#i to the inputs of the mc.busplus#i
+            #connects the following mc.vbap#i to the inputs of the mc.busplus#i
             for j in range(2, nh+1):
                 bf.appendXConnect(f, multivbap_id+j, 0, multibusplus_id+j-1, 1)
             #connections between the mc.busplus#i

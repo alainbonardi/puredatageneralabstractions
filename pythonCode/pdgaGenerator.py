@@ -133,11 +133,13 @@ if (hoa_flag):
     #hoa.scope generation
     print('=>'+str(bf.maxAmbiOrder)+' hoa.scope#ind.pd user abstractions generated')
     #
+    '''
     print("________________________________________________")
     print("STEP#112 GENERATING HOA VBAP ABSTRACTIONS")
     print("________________________________________________")
     hoag.generate_hoavbap(destLibDir)
     print('=>'+str(2*bf.maxAmbiOrder+2)+' hoa.vbap#ind.pd user abstractions generated')
+    '''
     #
     print("________________________________________________")
     print("STEP#113 GENERATING HOA SYN DECORRELATION ABSTRACTIONS")
