@@ -980,8 +980,71 @@ def generate_hoasyndecorrelation(dDir):
             bf.appendXConnect(f, syndecmult_id+j, 0, snakein_id, j)
         #from snake~ in to outlet~~
         bf.appendXConnect(f, snakein_id, 0, outlet_id, 0)
+        #
+        f.close()
 
 
-
-
+"""
+_______________________________________________________
+Generates the hoa.fxdecorrelation#ind abstractions
+_______________________________________________________
+"""   
+def generate_hoafxdecorrelation(dDir):
+    #scaled delays are applied on each circular harmonic
+    for i in range(bf.maxAmbiOrder):
+        ind = i + 1
+        #opens a Pure Data file for hoa.fxdecorrelation#ind.pd abstraction
+        fileName = dDir+'/hoa.fxdecorrelation'+str(ind)+".pd"
+        f = open(fileName, 'w')
+        #writes the lines of the hoa.fxdecorrelation#ind.pd Pure Data abstraction
+        f.write(bf.patchMiddleCanvas)
+        f.write(bf.patchAbstractionCnv1_1+' hoa.fxdecorrelation'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
+        bf.resetObjInd()
+        f.write(bf.patchAbstractionCnv1_2+ ' fx\ decorrelation\ at\ order\ '+str(ind)+' '+bf.patchAbstractionCnv2_2+'\n')
+        bf.incObjInd()
+        #
+        #line 0.5 - inlet~
+        insig_id = bf.appendXObj(f, 0, 0.5, 'inlet~')
+        #comment
+        comment1_id = bf.appendXText(f, 0.4, 0.5, 'ambi flow')
+        #line 0.5 - common inlet for control
+        inctrl_id = bf.appendXObj(f, 3, 0.5, 'inlet')
+        #comment
+        comment2_id = bf.appendXText(f, 3.4, 0.5, 'ctrl inlet')
+        #line 1 - route
+        route_id = bf.appendXObj(f, 3, 1, 'route dmax fdbk factor function')
+        #Series of syndecorrelationmod modules line 2
+        for j in range(2*ind+1):
+            k = bf.appendXObj(f, j*1.5, 2, 'fxdecorrelationmod '+str(j)+' '+str(2*ind+1))
+        #comes back to the beginning
+        syndecmult_id = route_id + 1
+        #line 3 - snake~ in
+        snakein_id = bf.appendXObj(f, 0, 3, 'snake~ in '+str(2*ind+1))
+        #line 4 - outlet~~
+        outlet_id = bf.appendXObj(f, 0, 4, 'outlet~')
+        #
+        #connections
+        bf.appendXConnect(f, inctrl_id, 0, route_id, 0)
+        #from snake~ out outlets to syndecorrelation modules signal inputs
+        for j in range(2*ind+1):
+            bf.appendXConnect(f, insig_id, 0, syndecmult_id+j, 0)
+        #from outlet 0 of route_id to all dmax inlets of syndecorrelation modules
+        for j in range(2*ind+1):
+             bf.appendXConnect(f, route_id, 0, syndecmult_id+j, 1)
+        #from outlet 1 of route_id to all fdbk inlets of syndecorrelation modules
+        for j in range(2*ind+1):
+             bf.appendXConnect(f, route_id, 1, syndecmult_id+j, 2)
+        #from outlet 2 of route_id to all factor inlets of syndecorrelation modules
+        for j in range(2*ind+1):
+             bf.appendXConnect(f, route_id, 2, syndecmult_id+j, 3)
+        #from outlet 3 of route_id to all easing fn inlets of syndecorrelation modules
+        for j in range(2*ind+1):
+             bf.appendXConnect(f, route_id, 3, syndecmult_id+j, 4)
+        #from syndecorrelation modules to snake~ in
+        for j in range(2*ind+1):
+            bf.appendXConnect(f, syndecmult_id+j, 0, snakein_id, j)
+        #from snake~ in to outlet~~
+        bf.appendXConnect(f, snakein_id, 0, outlet_id, 0)
+        #
+        f.close()
              

@@ -105,9 +105,12 @@ def copyHelpPatches(dir1, dir2):
     shutil.copy(dir1+f, dir2+f)
     #hoa.syndecorrelation
     f = '/hoa.syndecorrelation-help.pd'
-    #hoa maps
     for n in range(bf.maxAmbiOrder):
         shutil.copy(dir1+f, dir2+'/hoa.syndecorrelation'+str(n+1)+'-help.pd')
+    #hoa.fxdecorrelation
+    f = '/hoa.fxdecorrelation-help.pd'
+    for n in range(bf.maxAmbiOrder):
+        shutil.copy(dir1+f, dir2+'/hoa.fxdecorrelation'+str(n+1)+'-help.pd')
     #
     f = '/looper-help.pd'
     shutil.copy(dir1+f, dir2+f)

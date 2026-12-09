@@ -147,6 +147,12 @@ if (hoa_flag):
     hoag.generate_hoasyndecorrelation(destLibDir)
     print('=>'+str(bf.maxAmbiOrder)+' hoa.syndecorrelation#ind.pd user abstractions generated')
     #
+    print("________________________________________________")
+    print("STEP#114 GENERATING HOA FX DECORRELATION ABSTRACTIONS")
+    print("________________________________________________")
+    hoag.generate_hoafxdecorrelation(destLibDir)
+    print('=>'+str(bf.maxAmbiOrder)+' hoa.fxdecorrelation#ind.pd user abstractions generated')
+    #
     print("\n\n\n")
     
 #
