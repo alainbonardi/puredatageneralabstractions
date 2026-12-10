@@ -1,4 +1,4 @@
-#N canvas 1456 392 866 714 10;
+#N canvas 1456 392 792 633 10;
 #X msg 352 520 \; pd dsp \$1 \;;
 #X obj 352 496 tgl 15 0 empty empty empty 17 7 0 10 #fcfcfc #000000 #000000 0 1;
 #X obj 95 258 *~ 0.2;
@@ -52,7 +52,7 @@
 #X obj 175 368 mc.meter2;
 #X obj 14 6 cnv 15 500 25 empty empty mc.meter\ abstractions 20 12 0 18 #606060 #fcfcfc 0;
 #X obj 14 32 cnv 15 500 25 empty empty displays\ the\ level\ of\ multichannel\ signals\ in\ dB 20 12 0 12 #606060 #fcfcfc 0;
-#X obj 12 662 pdga_helpcredit;
+#X obj 12 577 pdga_helpcredit;
 #X obj 44 294 mc.meter1;
 #X obj 309 292 mc.meter1;
 #X connect 1 0 0 0;

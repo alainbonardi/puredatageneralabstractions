@@ -234,8 +234,13 @@ if (mc_flag):
     print("STEP#212 GENERATING MC VBAP ABSTRACTIONS")
     print("________________________________________________")
     mcg.generate_mcvbap(destLibDir)
-    print('=>'+str(2*bf.maxAmbiOrder+2)+' hoa.vbap#ind.pd user abstractions generated')
-    
+    print('=>'+str(2*bf.maxAmbiOrder+2)+' mc.vbap#ind.pd user abstractions generated')
+    #
+    print("________________________________________________")
+    print("STEP#213 GENERATING MC NUMBOX ABSTRACTIONS")
+    print("________________________________________________")
+    mcg.generate_mcnumbox(destLibDir)
+    print('=>'+str(2*bf.maxAmbiOrder+2)+' mc.numbox#ind.pd user abstractions generated')   
     #
     print("\n\n\n")
 #

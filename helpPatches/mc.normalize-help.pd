@@ -1,6 +1,6 @@
-#N canvas 833 201 585 702 10;
-#X msg 237 589 \; pd dsp \$1 \;;
-#X obj 237 565 tgl 15 0 empty empty empty 17 7 0 10 #fcfcfc #000000 #000000 0 1;
+#N canvas 1250 134 585 702 10;
+#X msg 485 604 \; pd dsp \$1 \;;
+#X obj 485 580 tgl 15 0 empty empty empty 17 7 0 10 #fcfcfc #000000 #000000 0 1;
 #X obj 14 6 cnv 15 500 25 empty empty mc.normalize\ abstractions 20 12 0 18 #606060 #fcfcfc 0;
 #X obj 14 32 cnv 15 500 25 empty empty normalizes\ vectors\ of\ signals\ from\ 1\ to\ 16\ channels 20 12 0 12 #606060 #fcfcfc 0;
 #X obj 12 662 pdga_helpcredit;
@@ -69,15 +69,7 @@
 #X obj 186 313 snake~ in 7;
 #X obj 186 358 mc.normalize7;
 #X text 370 204 initial random vector;
-#X obj 186 405 snake~ out 7;
-#X obj 31 484 else/numbox~ 6 10 100 #C0C0C4 #440008 10 0 0 0;
-#X obj 97 484 else/numbox~ 6 10 100 #C0C0C4 #440008 10 0 0 0;
-#X obj 161 484 else/numbox~ 6 10 100 #C0C0C4 #440008 10 0 0 0;
-#X obj 228 484 else/numbox~ 6 10 100 #C0C0C4 #440008 10 0 0 0;
-#X obj 293 484 else/numbox~ 6 10 100 #C0C0C4 #440008 10 0 0 0;
-#X obj 359 484 else/numbox~ 6 10 100 #C0C0C4 #440008 10 0 0 0;
-#X obj 424 484 else/numbox~ 6 10 100 #C0C0C4 #440008 10 0 0 0;
-#X text 188 507 normalized vector;
+#X obj 186 387 mc.numbox7;
 #X connect 1 0 0 0;
 #X connect 5 0 6 0;
 #X connect 5 1 7 0;
@@ -103,10 +95,3 @@
 #X connect 20 0 21 6;
 #X connect 21 0 22 0;
 #X connect 22 0 24 0;
-#X connect 24 0 25 0;
-#X connect 24 1 26 0;
-#X connect 24 2 27 0;
-#X connect 24 3 28 0;
-#X connect 24 4 29 0;
-#X connect 24 5 30 0;
-#X connect 24 6 31 0;

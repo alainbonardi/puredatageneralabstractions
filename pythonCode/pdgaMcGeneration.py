@@ -16,13 +16,10 @@ def generate_mcgain(dDir):
         f = open(fileName, 'w')
         #writes the lines of the mc.decoderblock#ind.pd Pure Data abstraction
         #writes the objects
-        f.write(bf.patchMiddleCanvas)
-        f.write(bf.patchAbstractionCnv1_1+' mc.gain'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
-        bf.resetObjInd()
-        f.write(bf.patchAbstractionCnv1_2+ ' multichannel\ gain\ on\ '+str(ind)+'\ signals\ in\ dB '+bf.patchAbstractionCnv2_2+'\n')
-        bf.incObjInd()
-        f.write(bf.patchMiddleCredits)
-        bf.incObjInd()
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.gain#ind.pd')
+        #
         bf.appendXText(f, 2.5, 1, 'message amp followed by the level in dB')
         #line 1 - inlet~
         in1_id = bf.appendXObj(f, 0, 1, 'inlet~')
@@ -68,18 +65,16 @@ Generates the mc.duplicate#ind abstractions
 _______________________________________________________
 """   
 def generate_mcduplicate(dDir):
-    for i in range (2*bf.maxAmbiOrder+2):
-        ind = i + 1
+    for i in range (2*bf.maxAmbiOrder+1):
+        ind = i + 2
         #opens a Pure Data file for the mc.busplus#ind.pd abstraction
         fileName = dDir+'/mc.duplicate'+str(ind)+".pd"
         f = open(fileName, 'w')
         #writes the lines of the mc.duplicate#ind.pd Pure Data abstraction
         #writes the objects
-        f.write(bf.patchMiddleCanvas)
-        f.write(bf.patchAbstractionCnv1_1+' mc.duplicate'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
-        bf.resetObjInd()
-        f.write(bf.patchAbstractionCnv1_2+ ' creates\ '+str(ind)+'\ copies\ of\ the\ input\ channel '+bf.patchAbstractionCnv2_2+'\n')
-        bf.incObjInd()
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.duplicate#ind.pd')
         
         #inlet~
         in_id = bf.appendXObj(f, 0, 1, 'inlet~')
@@ -214,11 +209,9 @@ def generate_mcbusmult(dDir):
         f = open(fileName, 'w')
         #writes the lines of the mc.busmult#ind.pd Pure Data abstraction
         #writes the objects
-        f.write(bf.patchMiddleCanvas)
-        f.write(bf.patchAbstractionCnv1_1+' mc.busmult'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
-        bf.resetObjInd()
-        f.write(bf.patchAbstractionCnv1_2+ ' multichannel\ bus\ multiplication\ on\ '+str(ind)+'\ channels '+bf.patchAbstractionCnv2_2+'\n')
-        bf.incObjInd()
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.busmult#ind.pd')
         
         #inlet~ 1
         in1_id = bf.appendXObj(f, 0, 1.5, 'inlet~')
@@ -272,11 +265,9 @@ def generate_mcbusplus(dDir):
         f = open(fileName, 'w')
         #writes the lines of the mc.busplus#ind.pd Pure Data abstraction
         #writes the objects
-        f.write(bf.patchMiddleCanvas)
-        f.write(bf.patchAbstractionCnv1_1+' mc.busplus'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
-        bf.resetObjInd()
-        f.write(bf.patchAbstractionCnv1_2+ ' multichannel\ bus\ addition\ on\ '+str(ind)+'\ channels '+bf.patchAbstractionCnv2_2+'\n')
-        bf.incObjInd()
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.busplus#ind.pd')
         
         #inlet~ 1
         in1_id = bf.appendXObj(f, 0, 1.5, 'inlet~')
@@ -330,11 +321,9 @@ def generate_mcbusselector(dDir):
         f = open(fileName, 'w')
         #writes the lines of the mc.busselector#ind.pd Pure Data abstraction
         #writes the objects
-        f.write(bf.patchMiddleCanvas)
-        f.write(bf.patchAbstractionCnv1_1+' mc.busselector'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
-        bf.resetObjInd()
-        f.write(bf.patchAbstractionCnv1_2+ ' multichannel\ bus\ selector\ on\ '+str(ind)+'\ channels '+bf.patchAbstractionCnv2_2+'\n')
-        bf.incObjInd()
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.busselector#ind.pd')
 
         #vradio in the canvas to select the input
         vradio_id = bf.appendXObj(f, 0.8, 1.9, 'vradio 16 1 0 3 empty empty empty 0 -8 0 10 #fcfcfc #000000 #000000 0')
@@ -421,11 +410,9 @@ def generate_normalize(dDir):
         f = open(fileName, 'w')
         #writes the lines of the mc.normalize#ind.pd Pure Data abstraction
         #writes the objects
-        f.write(bf.patchMiddleCanvas)
-        f.write(bf.patchAbstractionCnv1_1+' mc.normalize'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
-        bf.resetObjInd()
-        f.write(bf.patchAbstractionCnv1_2+ ' mc\ normalize\ for\ '+str(ind)+' channels\ '+bf.patchAbstractionCnv2_2+'\n')
-        bf.incObjInd()
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.normalize#ind.pd')
 
 
         #line 1 - inlet~
@@ -505,11 +492,9 @@ def generate_mcplayer(dDir):
         f = open(fileName, 'w')
         #writes the lines of the mc.player#ind.pd Pure Data abstraction
         #writes the objects
-        f.write(bf.patchMiddleCanvas)
-        f.write(bf.patchAbstractionCnv1_1+' mc.player'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
-        bf.resetObjInd()
-        f.write(bf.patchAbstractionCnv1_2+ ' multichannel\ player\ on\ '+str(ind)+'\ channels '+bf.patchAbstractionCnv2_2+'\n')
-        bf.incObjInd()
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.player#ind.pd')
 
         #bang in the canvas to open the file
         bngopen_id = bf.appendXObj(f, 0.8, 1.46, 'bng 15 250 50 0 empty empty open 17 7 0 10 #0c4044 #000000 #000000')
@@ -624,11 +609,9 @@ def generate_mcrecorder(dDir):
         f = open(fileName, 'w')
         #writes the lines of the mc.recorder#ind.pd Pure Data abstraction
         #writes the objects
-        f.write(bf.patchMiddleCanvas)
-        f.write(bf.patchAbstractionCnv1_1+' mc.recorder'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
-        bf.resetObjInd()
-        f.write(bf.patchAbstractionCnv1_2+ ' multichannel\ recorder\ of\ '+str(ind)+'\ channels '+bf.patchAbstractionCnv2_2+'\n')
-        bf.incObjInd()
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.recorder#ind.pd')
 
         #bang in the canvas to open a file
         bng_id = bf.appendXObj(f, 0.8, 0.96, 'bng 15 250 50 0 empty empty open 17 7 0 10 #0c4044 #000000 #000000')
@@ -677,11 +660,9 @@ def generate_mczeropad(dDir):
         f = open(fileName, 'w')
         #writes the lines of the mc.stereozeropad#ind.pd Pure Data abstraction
         #writes the objects
-        f.write(bf.patchMiddleCanvas)
-        f.write(bf.patchAbstractionCnv1_1+' mc.stereozeropad'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
-        bf.resetObjInd()
-        f.write(bf.patchAbstractionCnv1_2+ ' completes\ stereo\ with\ '+str(ind-2)+'\ zeros '+bf.patchAbstractionCnv2_2+'\n')
-        bf.incObjInd()
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.stereozeropad#ind.pd')
         #
         #inlet~ for the stereo initial flow
         in_id = bf.appendXObj(f, 0, 1, 'inlet~')
@@ -813,11 +794,9 @@ def generate_mcvbap(dDir):
         fileName = dDir+'/mc.vbap'+str(ind)+".pd"
         f = open(fileName, 'w')
         #writes the lines of the hoa.vbap#ind.pd Pure Data abstraction
-        f.write(bf.patchMiddleCanvas)
-        f.write(bf.patchAbstractionCnv1_1+' mc.vbap'+str(ind)+' '+bf.patchAbstractionCnv2_1+'\n')
-        bf.resetObjInd()
-        f.write(bf.patchAbstractionCnv1_2+ ' multichannel\ vbap\ of\ one\ source\ on\ '+str(ind)+'\ loudspeakers '+bf.patchAbstractionCnv2_2+'\n')
-        bf.incObjInd()
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.mcvbap#ind.pd')
         #
         #line 0.5 - inlet~
         in1_id = bf.appendXObj(f, 0, 0.5, 'inlet~')
@@ -880,4 +859,44 @@ def generate_mcvbap(dDir):
         bf.appendXConnect(f, route_id, ind, ang_ctrl_id, 1)
         bf.appendXConnect(f, route_id, ind+1, ang_ctrl_id, 2)
         #
+        f.close()
+        
+        
+"""
+_______________________________________________________
+Generates the mc.numbox#ind abstractions
+_______________________________________________________
+"""   
+def generate_mcnumbox(dDir):
+    for i in range (2*bf.maxAmbiOrder+2):
+        ind = i + 1
+        #opens a Pure Data file for the mc.numbox#ind.pd abstraction
+        fileName = dDir+'/mc.numbox'+str(ind)+".pd"
+        f = open(fileName, 'w')
+        #writes the lines of the mc.numbox#ind.pd Pure Data abstraction
+        #writes the objects
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.numbox#ind.pd')
+        #line 1 - inlet~
+        in_id = bf.appendXObj(f, 0, 1, 'inlet~')
+        #line 1.5 - snake~ out
+        snakeout_id = bf.appendXObj(f, 0, 1.5, 'snake~ out '+str(ind)+' ----------')
+        #the ind else/numbox~
+        for j in range(ind):
+            k = bf.appendXObj(f, 0.3, 3.49+0.185*j, 'else/numbox~')
+        numbox_id = snakeout_id + 1
+        #adds the name of the abstraction
+        #title_id = bf.appendXText(f, 0.26, 3.3, 'mc.meter'+str(ind))
+           
+        #connections
+        #inlet to snake~ out
+        bf.appendXConnect(f, in_id, 0, snakeout_id, 0)
+        #[snake~ out] to the various [else/numbox~]
+        for j in range(ind):
+            bf.appendXConnect(f, snakeout_id, j, numbox_id + j, 0)
+        f.write('#X coords 0 -1 1 1 70 '+str(26+ind*18)+' 1 50 355;\n')
+        #f.write('#X coords 0 -1 1 1 '+str(45+ind*15)+' 145 1 50 355;\n')
+        #f.write('#X coords 0 -1 1 1 100'+str(45+ind*15)+' 1 50 355;\n')
+        
         f.close()

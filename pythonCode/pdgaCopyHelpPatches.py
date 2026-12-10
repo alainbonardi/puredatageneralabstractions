@@ -138,6 +138,18 @@ def copyHelpPatches(dir1, dir2):
     #gain
     shutil.copy(dir1+f, dir2+'/gain-help.pd')
     #
+    f = '/mc.duplicate-help.pd'
+    for n in range(2*bf.maxAmbiOrder+1):
+        shutil.copy(dir1+f, dir2+'/mc.duplicate'+str(n+2)+'-help.pd')
+    #
+    f = '/mc.numbox-help.pd'
+    for n in range(2*bf.maxAmbiOrder+2):
+        shutil.copy(dir1+f, dir2+'/mc.numbox'+str(n+1)+'-help.pd')
+    #
+    f = '/mc.sp-help.pd'
+    for n in range(2*bf.maxAmbiOrder+2):
+        shutil.copy(dir1+f, dir2+'/mc.sp'+str(n+1)+'-help.pd')
+    #
     f = '/mc.player-help.pd'
     #mc.player
     for n in range(2*bf.maxAmbiOrder+2):
