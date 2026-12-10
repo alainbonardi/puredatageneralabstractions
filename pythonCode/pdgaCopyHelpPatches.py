@@ -103,6 +103,12 @@ def copyHelpPatches(dir1, dir2):
     #hoa.overview
     f = '/hoa.overview.pd'
     shutil.copy(dir1+f, dir2+f)
+    #util.overview
+    f = '/util.overview.pd'
+    shutil.copy(dir1+f, dir2+f)
+    #pdga.overview
+    f = '/pdga.overview.pd'
+    shutil.copy(dir1+f, dir2+f)
     #hoa.syndecorrelation
     f = '/hoa.syndecorrelation-help.pd'
     for n in range(bf.maxAmbiOrder):
