@@ -156,6 +156,11 @@ def copyHelpPatches(dir1, dir2):
     for n in range(2*bf.maxAmbiOrder+2):
         shutil.copy(dir1+f, dir2+'/mc.sp'+str(n+1)+'-help.pd')
     #
+    f = '/mc.matrix-help.pd'
+    for n1 in range(bf.maxMatrixSize):
+        for n2 in range(bf.maxMatrixSize): 
+            shutil.copy(dir1+f, dir2+'/mc.matrix'+str(n1+1)+'_'+str(n2+1)+'-help.pd')
+    #
     f = '/mc.player-help.pd'
     #mc.player
     for n in range(2*bf.maxAmbiOrder+2):

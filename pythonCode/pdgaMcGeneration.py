@@ -895,8 +895,403 @@ def generate_mcnumbox(dDir):
         #[snake~ out] to the various [else/numbox~]
         for j in range(ind):
             bf.appendXConnect(f, snakeout_id, j, numbox_id + j, 0)
-        f.write('#X coords 0 -1 1 1 70 '+str(26+ind*18)+' 1 50 355;\n')
-        #f.write('#X coords 0 -1 1 1 '+str(45+ind*15)+' 145 1 50 355;\n')
-        #f.write('#X coords 0 -1 1 1 100'+str(45+ind*15)+' 1 50 355;\n')
+        f.write(bf.getCanvasSpecs(0.65, 0.185*ind, 0.3, 3.49))
+        #f.write('#X coords 0 -1 1 1 70 '+str(26+ind*18)+' 1 50 355;\n')
+        
+        f.close()
+        
+        
+"""
+_______________________________________________________
+Generates the mc.matrix abstractions
+_______________________________________________________
+"""   
+def generate_mcmatrix(dDir):
+    for i in range (bf.maxMatrixSize):
+        ind1 = i + 1
+        for q in range(bf.maxMatrixSize):
+            ind2 = q + 1
+            #total number of cells in the matrix
+            tSize = ind1 * ind2
+            #opens a Pure Data file for the mc.matrix#ind#ind2.pd abstraction
+            fileName = dDir+'/mc.matrix'+str(ind1)+"_"+str(ind2)+".pd"
+            f = open(fileName, 'w')
+            #writes the lines of the mc.matrix Pure Data abstraction
+            #writes the objects
+            bf.createMiddleCommonAbstraction(f)
+            #line 0 - comment
+            bf.appendXText(f, 0, 0, bf.commonComment+'mc.matrix#ind#ind2.pd')
+            #line 0.25 - [inlet~]
+            in1_id = bf.appendXObj(f, 0, 0.25, 'inlet~')
+            #line 0.25 - [inlet]
+            in2_id = bf.appendXObj(f, 3, 0.25, 'inlet')
+            #line 0.25 - [loadbang]
+            loadbang_id = bf.appendXObj(f, 7, 0.25, 'loadbang')
+            #line 0.5 - [float $1]
+            float_id = bf.appendXObj(f, 7, 0.5, 'float \$1')
+            #line 1.5 - [snake~ out]
+            snakeout_id = bf.appendXObj(f, 0, 1.5, 'snake~ out '+str(ind1))
+            #adding the [*~] matrix
+            #ind1 is the number of columns, ind2 the number of lines
+            #j2 the index of lines, j1 the index of columns
+            for j2 in range(ind2):
+                for j1 in range(ind1):
+                   k = bf.appendXObj(f, 0.4*j1, 4.99+j2*0.185, '*~')
+            mult_id = snakeout_id + 1
+            #print('mult_id=', mult_id)
+            #adding the [float] matrix
+            #ind1 is the number of columns, ind2 the number of lines
+            #j2 the index of lines, j1 the index of columns
+            for j2 in range(ind2):
+                for j1 in range(ind1):
+                    k = bf.appendXFloat(f, 0.3+0.4*j1+ind1, 3.99+j2*0.185, '')
+            numbox_id = mult_id + tSize
+            #adding the [pack 0 20] objects
+            indm = max(int(tSize / 2), 1)
+            for j in range(tSize):
+                j1 = j % indm
+                j2 = int(j / indm)
+                xpos = 3+0.6*j1
+                ypos = 2+0.5*j2
+                k = bf.appendXObj(f, xpos, ypos, 'pack 0 20')
+            pack_id = numbox_id + tSize
+            #adding the [line] objects
+            for j in range(tSize):
+                j1 = j % indm
+                j2 = int(j / indm)
+                xpos = 3+0.6*j1
+                ypos = 2.25+0.5*j2
+                k = bf.appendXObj(f, xpos, ypos, 'line')
+            line_id = pack_id + tSize
+            #print('line=', line_id)
+            #adding the [snake~ in] object
+            snakein_id = bf.appendXObj(f, 0, 7, 'snake~ in '+str(ind2))
+            #adding the [outlet~] object
+            out_id = bf.appendXObj(f, 0, 7.5, 'outlet~')
+            #adding [route] object
+            s = 'route'
+            for j2 in range(ind2):
+                for j1 in range(ind1):
+                    s = s+' m'+str(j2)+str(j1)
+            route_id = bf.appendXObj(f, 3, 0.5, s)
+            #adding [unpack] object
+            s = 'unpack'
+            for j2 in range(ind2):
+                for j1 in range(ind1):
+                    s = s+' 0'
+            unpack_id = bf.appendXObj(f, 7, 1, s)            
+            
+            #connections
+            #[inlet~] to [snake~ out]
+            bf.appendXConnect(f, in1_id, 0, snakeout_id, 0)
+            #[inlet] to [route]
+            bf.appendXConnect(f, in2_id, 0, route_id, 0)
+            #[loadbang] to [float $1]
+            bf.appendXConnect(f, loadbang_id, 0, float_id, 0)
+            #[route] to the various [pack 0 20] (left inlet)
+            k1 = 0
+            for j2 in range(ind2):
+                for j1 in range(ind1):
+                    bf.appendXConnect(f, route_id, k1, pack_id+k1, 0)   
+                    k1 = k1 + 1
+            #[route] to [unpack]
+            bf.appendXConnect(f, route_id, tSize, unpack_id, 0)
+            #[pack 0 20] to [line] objects
+            for j in range(tSize):
+                bf.appendXConnect(f, pack_id+j, 0, line_id+j, 0)
+            #[unpack] to [pack 0 20]
+            k1 = 0
+            for j2 in range(ind2):
+                for j1 in range(ind1):
+                    bf.appendXConnect(f, unpack_id, k1, pack_id+k1, 0)   
+                    k1 = k1 + 1
+            #[float $1] to [pack 0 20] objects (right inlet)
+            for j in range(tSize):
+                bf.appendXConnect(f, float_id, 0, pack_id+j, 1)
+            #[line] to [float] objects
+            k1 = 0
+            for j2 in range(ind2):
+                for j1 in range(ind1):
+                    k = j2 * ind1 + j1
+                    bf.appendXConnect(f, line_id+k1, 0, numbox_id+k, 0)   
+                    k1 = k1 + 1            
+            #[snake~ out] to the various [*~]         
+            for j2 in range(ind2):
+                for j1 in range(ind1):
+                    k = j2 * ind1 + j1
+                    bf.appendXConnect(f, snakeout_id, j1, mult_id + k, 0)
+            #[float] to the right inlets of the various [*~]    
+            for j2 in range(ind2):
+                for j1 in range(ind1):
+                    k = j2 * ind1 + j1
+                    bf.appendXConnect(f, numbox_id+k, 0, mult_id + k, 1)
+            #[*~] to [snake~ in]
+            for j2 in range(ind2):
+                for j1 in range(ind1):
+                    k = j2 * ind1 + j1
+                    bf.appendXConnect(f, mult_id+k, 0, snakein_id, j2)
+            #[snake~ in] to [outlet~]
+            bf.appendXConnect(f, snakein_id, 0, out_id, 0)
+            
+            #Canvas creation
+            f.write(bf.getCanvasSpecs(ind1*0.4, ind2*0.185, 0.3+ind1, 3.99))
+        
+            f.close()
+            
+"""
+_______________________________________________________
+Generates the mc.rand#ind abstractions
+_______________________________________________________
+"""   
+def generate_mcrand(dDir):
+    for i in range (2*bf.maxAmbiOrder+2):
+        ind = i + 1
+        #opens a Pure Data file for the mc.rand#ind.pd abstraction
+        fileName = dDir+'/mc.rand'+str(ind)+".pd"
+        f = open(fileName, 'w')
+        #writes the lines of the mc.rand#ind.pd Pure Data abstraction
+        #writes the objects and abstractions
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.rand#ind.pd')
+        #line 1 - [inlet]
+        in_id = bf.appendXObj(f, 0, 1, 'inlet')
+        #line 1 - [loadbang]
+        loadbang_id = bf.appendXObj(f, 5, 1, 'loadbang')
+        #line 1.5 - [trigger]
+        s = 't'
+        for j in range(ind):
+            s = s + ' b'
+        trigger_id = bf.appendXObj(f, 0, 1.5, s)
+        #line 1.5 - [float $1]
+        float_id = bf.appendXObj(f, 5, 1.5, 'float \$1')
+        #the [rnd] abstractions
+        for j in range(ind):
+            k = bf.appendXObj(f, 0.4*j, 2, 'rnd')
+        rnd_id = float_id + 1
+        #line 3 - the [sig~] objects
+        for j in range(ind):
+            k = bf.appendXObj(f, 0.4*j, 3, 'sig~')
+        sig_id = rnd_id + ind
+        #line 4 - [snake~ in]
+        snakein_id = bf.appendXObj(f, 0, 4, 'snake~ in '+str(ind))
+        #line 4 - [pack]
+        s = 'pack'
+        for j in range(ind):
+            s = s + ' 0'
+        pack_id = bf.appendXObj(f, 5, 4, s)
+        #line 5 - [outlet~]
+        out1_id = bf.appendXObj(f, 0, 5, 'outlet~')
+        #line 5 - comment 1
+        bf.appendXText(f, 0.5, 5, 'signal vector')
+        #line 5 - [outlet]
+        out2_id = bf.appendXObj(f, 5, 5, 'outlet')
+        #line 5 - comment 2
+        bf.appendXText(f, 5.5, 5, 'message with float values')
+        
+        
+        #connections
+        #[inlet] to [trigger]
+        bf.appendXConnect(f, in_id, 0, trigger_id, 0)
+        #[loadbang] to [float $1]
+        bf.appendXConnect(f, loadbang_id, 0, float_id, 0)
+        #[trigger] to the left inlets of the various [rnd]
+        for j in range(ind):
+            bf.appendXConnect(f, trigger_id, j, rnd_id + j, 0)
+        #[rnd] abstractions to [sig~] objects
+        for j in range(ind):
+            bf.appendXConnect(f, rnd_id+j, 0, sig_id+j, 0)
+        #[sig~] objects to [snake~ in] object
+        for j in range(ind):
+            bf.appendXConnect(f, sig_id+j, 0, snakein_id, j)
+        #[float $1] to the right inlets of the various [rnd]
+        for j in range(ind):
+            bf.appendXConnect(f, float_id, 0, rnd_id + j, 1)
+        #[rnd] abstractions to [pack] object
+        for j in range(ind):
+            bf.appendXConnect(f, rnd_id+j, 0, pack_id, j)
+        #[snake~ in] object to [outlet~] object
+        bf.appendXConnect(f, snakein_id, 0, out1_id, 0)
+        #[pack] object to [outlet] object
+        bf.appendXConnect(f, pack_id, 0, out2_id, 0)
+        
+        f.close()
+        
+        
+"""
+_______________________________________________________
+Generates the mc.rand#ind abstractions
+_______________________________________________________
+"""   
+def generate_mcaddsynth(dDir):
+    for i in range (2*bf.maxAmbiOrder+2):
+        ind = i + 1
+        #opens a Pure Data file for the mc.addsynth#ind.pd abstraction
+        fileName = dDir+'/mc.addsynth'+str(ind)+".pd"
+        f = open(fileName, 'w')
+        #writes the lines of the mc.addsynth#ind.pd Pure Data abstraction
+        #writes the objects and abstractions
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.addsynth#ind.pd')
+        #line 1 - [inlet]
+        in_id = bf.appendXObj(f, 0, 1, 'inlet')
+        #line 1 - [loadbang]
+        loadbang_id = bf.appendXObj(f, 4, 1, 'loadbang')
+        #line 1.25 - message [1 2 3...ind[ to initialize fmult coefficients
+        s = '1'
+        for j in range(ind-1):
+            s = s + ' '+str(j+2)
+        msg1_id = bf.appendXMsg(f, 4, 1.25, s)
+        #line 1.25 - message [0 0 0...0[ to initialize fbeat coefficients
+        s = '0'
+        for j in range(ind-1):
+            s = s + ' 0'
+        msg2_id = bf.appendXMsg(f, 7, 1.25, s)
+        #line 1.25 - message [f0 220[
+        msg3_id = bf.appendXMsg(f, 3, 1.25, 'f0 220')
+        #line 1.5 - [route]
+        s = 'route f0'
+        for j in range(ind):
+            s = s + ' fmult'+str(j)
+        for j in range(ind):
+            s = s + ' fshift'+str(j)
+        s = s + ' amp'
+        for j in range(ind):
+            s = s + ' amp'+str(j)
+        route_id = bf.appendXObj(f, 0, 1.5, s)
+        #line 1.5 - [unpack 1 2...ind]
+        s = 'unpack'
+        for j in range(ind):
+            s = s + ' '+str(j+1)
+        unpack1_id = bf.appendXObj(f, 4, 1.5, s)
+        #line 1.5 - [unpack 0 0...0]
+        s = 'unpack'
+        for j in range(ind):
+            s = s + ' 0'
+        unpack2_id = bf.appendXObj(f, 7, 1.5, s)
+        #line 2 - [t b f] first triggers
+        for j in range(ind):
+            k = bf.appendXObj(f, (j+1)*0.5, 2, 't b f')
+        trig1_id = unpack2_id + 1
+        #line 2 - float numbox for f0
+        f0num_id = bf.appendXFloat(f, 0, 2, 'f0')
+        #line 2.5 - [*] objects
+        for j in range(ind):
+            k = bf.appendXObj(f, (j+1)*0.5, 2.5, '*')
+        mult_id = f0num_id + 1
+        #line 3 - [t b f] second triggers
+        for j in range(ind):
+            k = bf.appendXObj(f, 0.25+(j+1)*0.5, 3, 't b f')
+        trig2_id = mult_id + ind
+        #line 3.5 - [+] objects
+        for j in range(ind):
+            k = bf.appendXObj(f, (j+1)*0.5, 3.5, '+')
+        plus_id = trig2_id + ind
+        #line 4- f#ind num
+        for j in range(ind):
+            k = bf.appendXFloat(f, (j+1)*0.5, 4, 'Hz')
+        f1num_id = plus_id + ind
+        #line 4.5 - [osc~] oscillators
+        for j in range(ind):
+            k = bf.appendXObj(f, (j+1)*0.5, 4.5, 'osc~')
+        osc_id = f1num_id + ind
+        #line 3 - [amp $1[ messages
+        for j in range(ind):
+            k = bf.appendXMsg(f, (ind+j+3)*0.5, 3, 'amp \$1')
+        amp_id = osc_id + ind
+        #line 4 - [db2rms] abstractions
+        for j in range(ind):
+            k = bf.appendXObj(f, (ind+j+3)*0.5, 4, 'db2rms')
+        db2rms_id = amp_id + ind
+        #line 5 - [*~] objects
+        for j in range(ind):
+            k = bf.appendXObj(f, (j+1)*0.5, 5, '*~')
+        mult2_id = db2rms_id + ind
+        #line 5.5 - [snake~ in] object
+        snakein_id = bf.appendXObj(f, 0.5, 5.5, 'snake~ in '+str(ind))
+        #line 5.5 - [amp $1[ message for global level
+        amp2_id = bf.appendXMsg(f, (ind+3)*0.5, 5.5, 'amp \$1')
+        #line 6 - [mc.gain] abstraction
+        mcgain_id = bf.appendXObj(f, 0.5, 6, 'mc.gain'+str(ind))
+        #line 6.5 - [outlet~] object
+        out_id = bf.appendXObj(f, 0.5, 6.5, 'outlet~')
+
+        
+        #connections
+        #[inlet] to [route]
+        bf.appendXConnect(f, in_id, 0, route_id, 0)
+        #first outlet of [route] to f0 num
+        bf.appendXConnect(f, route_id, 0, f0num_id, 0)
+        #[loadbang] to [1 2...ind[ message
+        bf.appendXConnect(f, loadbang_id, 0, msg1_id, 0)
+        #[loadbang] to [0 0...0[ message
+        bf.appendXConnect(f, loadbang_id, 0, msg2_id, 0)
+        #[loadbang] to [f0 220[ message
+        bf.appendXConnect(f, loadbang_id, 0, msg3_id, 0)
+        #[f0 220[ message to [route]
+        bf.appendXConnect(f, msg3_id, 0, route_id, 0)
+        #[1 2...ind[ message to [unpack 1 2...ind]
+        bf.appendXConnect(f, msg1_id, 0, unpack1_id, 0)
+        #[0 0...0[ message to [unpack 0 0...0]
+        bf.appendXConnect(f, msg2_id, 0, unpack2_id, 0)
+        #fmult outlets of [route] to [t b f] first triggers
+        for j in range(ind):
+            bf.appendXConnect(f, route_id, j+1, trig1_id+j, 0)
+        #[unpack 1 2..o,d] outlets to [t b f] first triggers
+        for j in range(ind):
+            bf.appendXConnect(f, unpack1_id, j, trig1_id+j, 0)
+        #[t b f] outlets of the first triggers to [*] both inlets
+        for j in range(ind):
+            bf.appendXConnect(f, trig1_id+j, 0, mult_id+j, 0)
+            bf.appendXConnect(f, trig1_id+j, 1, mult_id+j, 1)
+        #f0num to all left inlets of [*]
+        for j in range(ind):
+            bf.appendXConnect(f, f0num_id, 0, mult_id+j, 0)
+        #[*] to left inlets of [+]
+        for j in range(ind):
+            bf.appendXConnect(f, mult_id+j, 0, plus_id+j, 0)
+        #[unpack 0 0...0] to [t b f] second triggers
+        for j in range(ind):
+            bf.appendXConnect(f, unpack2_id, j, trig2_id+j, 0)
+        #[t b f] outlets of the second triggers to [+] both inlets
+        for j in range(ind):
+            bf.appendXConnect(f, trig2_id+j, 0, plus_id+j, 0)
+            bf.appendXConnect(f, trig2_id+j, 1, plus_id+j, 1)
+        #fshift outlets of [route] to [t b f] second triggers
+        for j in range(ind):
+            bf.appendXConnect(f, route_id, ind+1+j, trig2_id+j, 0)
+        #[+] to float num
+        for j in range(ind):
+            bf.appendXConnect(f, plus_id+j, 0, f1num_id+j, 0)
+        #float num to [osc~]
+        for j in range(ind):
+            bf.appendXConnect(f, f1num_id+j, 0, osc_id+j, 0)
+        #amp#ind of [route] to [amp $1[ messages
+        for j in range(ind):
+            bf.appendXConnect(f, route_id, j+2+2*ind, amp_id+j, 0)
+        #[unpack 0 0...0] to [amp $1[ messages
+        for j in range(ind):
+            bf.appendXConnect(f, unpack2_id, j, amp_id+j, 0)
+        #[amp $1[ messages to [db2rms] abstractions
+        for j in range(ind):
+            bf.appendXConnect(f, amp_id+j, 0, db2rms_id+j, 0)
+        #[db2rms] abstractions to the right inlets of [*~]
+        for j in range(ind):
+            bf.appendXConnect(f, db2rms_id+j, 0, mult2_id+j, 1)
+        #[osc~] objects to the left inlets of [*~]
+        for j in range(ind):
+            bf.appendXConnect(f, osc_id+j, 0, mult2_id+j, 0)
+        #[*~] objects to [snake~ in] object
+        for j in range(ind):
+            bf.appendXConnect(f, mult2_id+j, 0, snakein_id, j)
+        #[snake~ in] object to [mc.gain] abstraction
+        bf.appendXConnect(f, snakein_id, 0, mcgain_id, 0)  
+        #outlet amp of [route] (global level) [amp $1[ message of global level
+        bf.appendXConnect(f, route_id, 2*ind+1, amp2_id, 0)
+        #[amp $1[ message to the right inlet of [mc.gain] abstraction
+        bf.appendXConnect(f, amp2_id, 0, mcgain_id, 1)
+        #[mc.gain] abstraction to [outlet~] object
+        bf.appendXConnect(f, mcgain_id, 0, out_id, 0)
         
         f.close()

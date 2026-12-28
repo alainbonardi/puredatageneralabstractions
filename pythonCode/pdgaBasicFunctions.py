@@ -5,9 +5,12 @@ leftMargin = 25
 topMargin = 25
 dx = 100
 dy = 100
+canvasTitleBlock = 20
+canvasMargin = 3
+maxMatrixSize = 10
 
 patchMiddleCanvas = '#N canvas 50 50 600 600 10;\n'
-patchMiddleCredits = '#X obj 10 750 pdga_helpcredit;\n'
+patchMiddleCredits = '#X obj 10 800 pdga_helpcredit;\n'
 patchAbstractionCnv1_1 = '#X obj 15 6 cnv 15 550 25 empty empty'
 patchAbstractionCnv1_2 = '#X obj 15 32 cnv 15 550 25 empty empty'
 patchAbstractionCnv2_1 = '20 12 0 18 #606060 #fcfcfc 0;'
@@ -46,6 +49,34 @@ _______________________________________________________
 def getPy(iy):
     py = topMargin + iy * dy
     return int(py)
+
+
+"""
+_______________________________________________________
+Computes the width of a canvas
+_______________________________________________________
+"""
+def getWidth(ix):
+    px = ix * dx
+    return int(px)
+
+"""
+_______________________________________________________
+Computes the height of a canvas
+_______________________________________________________
+"""
+def getHeight(iy):
+    py = iy * dy
+    return int(py)
+
+"""
+_______________________________________________________
+Computes the height of a canvas
+_______________________________________________________
+"""
+def getCanvasSpecs(w, h, x0, y0):
+    s = '#X coords 0 -1 1 1 '+ str(getWidth(w))+' '+str(getHeight(h)+canvasTitleBlock)+' 1 '+str(getPx(x0)-canvasMargin)+' '+str(getPy(y0)-canvasTitleBlock)+';\n'
+    return s
 
 
 """
