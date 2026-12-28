@@ -1,4 +1,4 @@
-#N canvas 1056 243 713 876 10;
+#N canvas 1402 235 713 876 10;
 #X obj 35 36 inlet~;
 #X obj 7 813 pdga_helpcredit;
 #X text 80 34 grain duration (msec);

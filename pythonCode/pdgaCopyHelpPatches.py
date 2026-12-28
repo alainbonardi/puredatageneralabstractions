@@ -160,6 +160,10 @@ def copyHelpPatches(dir1, dir2):
     for n in range(2*bf.maxAmbiOrder+2):
         shutil.copy(dir1+f, dir2+'/mc.rand'+str(n+1)+'-help.pd')
     #
+    f = '/mc.addsynth-help.pd'
+    for n in range(2*bf.maxAmbiOrder+2):
+        shutil.copy(dir1+f, dir2+'/mc.addsynth'+str(n+1)+'-help.pd')
+    #
     f = '/mc.matrix-help.pd'
     for n1 in range(bf.maxMatrixSize):
         for n2 in range(bf.maxMatrixSize): 
