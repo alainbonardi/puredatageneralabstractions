@@ -1,0 +1,8 @@
+#N canvas 1250 134 776 702 10;
+#X msg 648 594 \; pd dsp \$1 \;;
+#X obj 648 570 tgl 15 0 empty empty empty 17 7 0 10 #fcfcfc #000000 #000000 0 1;
+#X obj 14 6 cnv 15 500 25 empty empty mc.rand\ abstractions 20 12 0 18 #606060 #fcfcfc 0;
+#X obj 14 32 cnv 15 500 25 empty empty random\ vectors\ as\ signals\ or\ control\ values 20 12 0 12 #606060 #fcfcfc 0;
+#X obj 12 662 pdga_helpcredit;
+#X msg 347 154 \; s11 f0 440 \; s11 fmult0 0.56 \; s11 fmult1 0.56 \; s11 fmult2 0.92 \; s11 fmult3 0.92 \; s11 fmult4 1.19 \; s11 fmult5 1.7 \; s11 fmult6 2 \; s11 fmult7 2.74 \; s11 fmult8 3 \; s11 fmult9 3.76 \; s11 fmult10 4.07 \; s11 fshift1 1 \; s11 fshift3 1.7 \;;
+#X connect 1 0 0 0;
