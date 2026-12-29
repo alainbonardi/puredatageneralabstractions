@@ -1295,3 +1295,80 @@ def generate_mcaddsynth(dDir):
         bf.appendXConnect(f, mcgain_id, 0, out_id, 0)
         
         f.close()
+        
+        
+        
+"""
+_______________________________________________________
+Generates the mc.pan#ind abstractions
+_______________________________________________________
+"""   
+def generate_mcpan(dDir):
+    for i in range (2*bf.maxAmbiOrder+1):
+        ind = i + 2 #starts with 2 signals
+        #opens a Pure Data file for the mc.pan#ind.pd abstraction
+        fileName = dDir+'/mc.pan'+str(ind)+".pd"
+        f = open(fileName, 'w')
+        #writes the lines of the mc.pan#ind.pd Pure Data abstraction
+        #writes the objects and abstractions
+        bf.createMiddleCommonAbstraction(f)
+        #line 0 - comment
+        bf.appendXText(f, 0, 0, bf.commonComment+'mc.pan#ind.pd')
+        #line 1 - [inlet~]
+        in_id = bf.appendXObj(f, 0, 1, 'inlet~')
+        #line 1 - [loadbang]
+        loadbang_id = bf.appendXObj(f, 5, 1, 'loadbang')
+        #line 1.5 - [snake~ out] object
+        snakeout_id = bf.appendXObj(f, 0, 1.5, 'snake~ out '+str(ind)+' ----------')
+        #line 1.5 - message of pan positions between -1 and 1
+        deltaPos = 2 / (ind - 1)
+        s = '-1'
+        for j in range(ind-1):
+            kPos = -1 + (j+1) * deltaPos
+            s = s + ' '+str(kPos)
+        msg_id = bf.appendXMsg(f, 5, 1.5, s)
+        #line 2 - [unpack 0 0...0] object
+        s = 'unpack'
+        for j in range(ind):
+            s = s + ' 0'
+        unpack_id = bf.appendXObj(f, 5, 2, s)
+        #line 3 - [else/pan2~] objects
+        for j in range(ind):
+            k = bf.appendXObj(f, j*0.8, 3, 'else/pan2~')
+        pan2_id = unpack_id + 1
+        #line 4 - 2 [*~] to adapt the sound level
+        level = 1 / ind
+        mult1_id = bf.appendXObj(f, 0, 4, '*~ '+str(level))
+        mult2_id = bf.appendXObj(f, 0.8, 4, '*~ '+str(level))
+        #line 5 - [snake~ in 2] object
+        snakein_id = bf.appendXObj(f, 0, 5, 'snake~ in 2')
+        #line 6 - [outlet~] object
+        out_id = bf.appendXObj(f, 0, 6, 'outlet~')
+        
+        
+        #connections
+        #[inlet~] to [snake~ out]
+        bf.appendXConnect(f, in_id, 0, snakeout_id, 0)
+        #[loadbang] to message of pan positions
+        bf.appendXConnect(f, loadbang_id, 0, msg_id, 0)
+        #message of pan positions to [unpack 0 0...0]
+        bf.appendXConnect(f, msg_id, 0, unpack_id, 0)
+        #[snake~ out] to [else/pan2~] objects
+        for j in range(ind):
+            bf.appendXConnect(f, snakeout_id, j, pan2_id+j, 0)
+        #[unpack 0 0...0] object to [else/pan2~] objects
+        for j in range(ind):
+            bf.appendXConnect(f, unpack_id, j, pan2_id+j, 1)
+        #connects the left outlets of [else/pan2~] to the left [*~]
+        #and the right outlets to the right [*~]
+        for j in range(ind):
+            bf.appendXConnect(f, pan2_id+j, 0, mult1_id, 0)
+            bf.appendXConnect(f, pan2_id+j, 1, mult2_id, 0)
+        #connects the outlets of the two [*~] to [snake~ in 2]
+        bf.appendXConnect(f, mult1_id, 0, snakein_id, 0)
+        bf.appendXConnect(f, mult2_id, 0, snakein_id, 1)
+        #[snake~ in 2] to [outlet~]
+        bf.appendXConnect(f, snakein_id, 0, out_id, 0)
+        
+        
+        f.close()

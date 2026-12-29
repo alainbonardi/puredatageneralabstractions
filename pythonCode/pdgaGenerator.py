@@ -260,6 +260,12 @@ if (mc_flag):
     mcg.generate_mcaddsynth(destLibDir)
     print('=>'+str(2*bf.maxAmbiOrder+2)+' mc.addsynth#ind.pd user abstractions generated')  
     #
+    print("________________________________________________")
+    print("STEP#217 GENERATING MC PAN ABSTRACTIONS")
+    print("________________________________________________")
+    mcg.generate_mcpan(destLibDir)
+    print('=>'+str(2*bf.maxAmbiOrder+2)+' mc.pan#ind.pd user abstractions generated') 
+    #
     print("\n\n\n")
 #
 print("________________________________________________")
